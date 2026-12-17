@@ -1,0 +1,7 @@
+data/
+notebooks/
+_planning/
+.git
+**/.ipynb_checkpoints
+**/*.pyc
+**/__pycache__/
