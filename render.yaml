@@ -1,0 +1,13 @@
+# Render web service for the delay-risk page and API.
+# PORT comes from Render. predict.py reads it.
+
+services:
+  - type: web
+    name: flight-delay-prediction
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health

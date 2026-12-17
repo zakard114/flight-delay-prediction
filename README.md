@@ -66,6 +66,8 @@ On bash the activate command is `source .venv/bin/activate`. `.venv/` stays out 
 
 Service: http://127.0.0.1:9696
 
+`GET /` is the scoring page. `GET /health` and `POST /predict` stay the API.
+
 ```http
 GET /health
 POST /predict
@@ -96,7 +98,7 @@ The image copies `src/` and `models/delay_pipeline.joblib`. It does not copy the
 
 https://flight-delay-prediction.fly.dev
 
-`GET /health` returns `{"status":"ok"}`. The example `POST /predict` above returns `{"delay_probability":0.062,"delayed":0}`. The machine runs in Singapore. It stops when idle and starts again on the next request.
+`GET /` is the scoring page. `GET /health` returns `{"status":"ok"}`. The example `POST /predict` above returns `{"delay_probability":0.062,"delayed":0}`. The page shows that probability, and the amber line only when the probability is at least 0.5. The machine runs in Singapore. It stops when idle and starts again on the next request.
 
 ## Limits
 

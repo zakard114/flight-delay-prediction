@@ -1,5 +1,6 @@
 """저장해 둔 모델로 출발 전 지연 확률을 돌려준다.
 
+GET /
 GET /health
 POST /predict
 """
@@ -13,6 +14,7 @@ import joblib
 import pandas as pd
 import uvicorn
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +23,7 @@ PORT = int(os.environ.get("PORT", "9696"))
 
 app = FastAPI(title="flight delay risk")
 pipeline = joblib.load(MODEL_PATH)
+PAGE = ROOT / "static" / "index.html"
 
 
 class FlightRequest(BaseModel):
@@ -31,6 +34,12 @@ class FlightRequest(BaseModel):
     SCHEDULED_DEPARTURE: int = Field(ge=0, le=2400)
     SCHEDULED_ARRIVAL: int = Field(ge=0, le=2400)
     DISTANCE: float = Field(gt=0)
+
+
+@app.get("/")
+def home() -> FileResponse:
+    return FileResponse(PAGE)
+    # 루트는 점수 화면이다. 헤더·폼·확률 바가 이 파일에 있다.
 
 
 @app.get("/health")

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flight delay risk</title>
+  <style>
+    :root {
+      --navy: #0B1F33;
+      --sky: #4BA3C7;
+      --silver: #C8D0D8;
+      --silver-dim: #A8B4C0;
+      --cloud: #F4F7FA;
+      --amber: #E8A317;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: var(--cloud);
+      color: var(--navy);
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
+      color: var(--cloud);
+      padding: 48px 24px 40px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: 8%;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(75, 163, 199, 0.45), transparent 68%);
+      pointer-events: none;
+    }
+    .wrap { position: relative; max-width: 720px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-weight: 600; letter-spacing: 0.02em; }
+    .hero p { margin: 0; max-width: 38rem; color: var(--silver); line-height: 1.5; }
+    .status { margin-top: 16px; color: var(--silver-dim); font-size: 0.85rem; }
+    main { max-width: 720px; margin: 0 auto; padding: 28px 24px 48px; }
+    form, .result {
+      background: var(--cloud);
+      border: 1px solid var(--silver);
+      padding: 20px;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+    label { display: block; color: var(--silver-dim); font-size: 0.8rem; margin-bottom: 6px; }
+    input, select {
+      width: 100%;
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid var(--silver);
+      padding: 10px 12px;
+      font: inherit;
+    }
+    button {
+      margin-top: 16px;
+      background: var(--sky);
+      color: var(--navy);
+      border: 0;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .result { margin-top: 16px; }
+    .prob { margin: 0; font-size: 2rem; color: var(--sky); }
+    .track { margin-top: 12px; height: 8px; background: var(--silver); }
+    .fill { height: 8px; width: 0; background: var(--sky); }
+    .high { margin: 14px 0 0; color: var(--amber); font-weight: 600; }
+    .miss { margin: 14px 0 0; min-height: 1.2em; color: var(--silver-dim); }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Flight delay risk</h1>
+      <p>Score whether this flight arrives more than 15 minutes late. The score uses only what is known before departure.</p>
+      <p class="status" id="status">Checking the service.</p>
+    </div>
+  </header>
+  <main>
+    <form id="flight">
+      <div class="grid">
+        <div>
+          <label for="AIRLINE">Airline</label>
+          <select id="AIRLINE" name="AIRLINE">
+            <option>AA</option>
+            <option>AS</option>
+            <option>B6</option>
+            <option selected>DL</option>
+            <option>EV</option>
+            <option>F9</option>
+            <option>HA</option>
+            <option>MQ</option>
+            <option>NK</option>
+            <option>OO</option>
+            <option>UA</option>
+            <option>US</option>
+            <option>VX</option>
+            <option>WN</option>
+          </select>
+        </div>
+        <div>
+          <label for="DAY_OF_WEEK">Day of week (1–7)</label>
+          <select id="DAY_OF_WEEK" name="DAY_OF_WEEK">
+            <option>1</option><option>2</option><option>3</option>
+            <option selected>4</option><option>5</option><option>6</option><option>7</option>
+          </select>
+        </div>
+        <div>
+          <label for="ORIGIN_AIRPORT">Origin</label>
+          <input id="ORIGIN_AIRPORT" name="ORIGIN_AIRPORT" value="ATL" required>
+        </div>
+        <div>
+          <label for="DESTINATION_AIRPORT">Destination</label>
+          <input id="DESTINATION_AIRPORT" name="DESTINATION_AIRPORT" value="SLC" required>
+        </div>
+        <div>
+          <label for="SCHEDULED_DEPARTURE">Scheduled departure (HHMM)</label>
+          <input id="SCHEDULED_DEPARTURE" name="SCHEDULED_DEPARTURE" type="number" min="0" max="2400" value="800" required>
+        </div>
+        <div>
+          <label for="SCHEDULED_ARRIVAL">Scheduled arrival (HHMM)</label>
+          <input id="SCHEDULED_ARRIVAL" name="SCHEDULED_ARRIVAL" type="number" min="0" max="2400" value="1030" required>
+        </div>
+        <div>
+          <label for="DISTANCE">Distance (miles)</label>
+          <input id="DISTANCE" name="DISTANCE" type="number" min="1" step="1" value="1590" required>
+        </div>
+      </div>
+      <button type="submit">Score this flight</button>
+    </form>
+    <section class="result" id="result" hidden>
+      <p class="prob" id="prob"></p>
+      <div class="track"><div class="fill" id="fill"></div></div>
+      <p class="high" id="high" hidden>High delay risk</p>
+      <p class="miss" id="miss"></p>
+    </section>
+  </main>
+  <script>
+    const status = document.getElementById("status");
+    const form = document.getElementById("flight");
+    const result = document.getElementById("result");
+    const prob = document.getElementById("prob");
+    const fill = document.getElementById("fill");
+    const high = document.getElementById("high");
+    const miss = document.getElementById("miss");
+
+    fetch("/health")
+      .then((response) => response.json())
+      .then((body) => { status.textContent = body.status === "ok" ? "Service is up." : "Service did not answer ok."; })
+      .catch(() => { status.textContent = "Service did not answer."; });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      miss.textContent = "";
+      high.hidden = true;
+      const payload = {
+        AIRLINE: form.AIRLINE.value,
+        ORIGIN_AIRPORT: form.ORIGIN_AIRPORT.value.trim().toUpperCase(),
+        DESTINATION_AIRPORT: form.DESTINATION_AIRPORT.value.trim().toUpperCase(),
+        DAY_OF_WEEK: Number(form.DAY_OF_WEEK.value),
+        SCHEDULED_DEPARTURE: Number(form.SCHEDULED_DEPARTURE.value),
+        SCHEDULED_ARRIVAL: Number(form.SCHEDULED_ARRIVAL.value),
+        DISTANCE: Number(form.DISTANCE.value)
+      };
+      const response = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      result.hidden = false;
+      if (!response.ok) {
+        prob.textContent = "";
+        fill.style.width = "0";
+        miss.textContent = "The service rejected this flight.";
+        return;
+      }
+      const body = await response.json();
+      const probability = Number(body.delay_probability);
+      prob.textContent = probability.toFixed(3);
+      fill.style.width = Math.max(0, Math.min(100, probability * 100)) + "%";
+      high.hidden = Number(body.delayed) !== 1;
+    });
+  </script>
+</body>
+</html>
