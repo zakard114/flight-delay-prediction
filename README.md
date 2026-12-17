@@ -88,6 +88,12 @@ docker run --rm -p 9696:9696 flight-delay
 
 The image copies `src/` and `models/delay_pipeline.joblib`. It does not copy the CSV. A local run of this image returned the same `/health` and the same example prediction as above.
 
+## Live service
+
+https://flight-delay-prediction.fly.dev
+
+`GET /health` returns `{"status":"ok"}`. The example `POST /predict` above returns `{"delay_probability":0.062,"delayed":0}`. The machine runs in Singapore. It stops when idle and starts again on the next request.
+
 ## Limits
 
 The metrics describe the first 200,000 rows of the 2015 file, which cover 1–13 January only. They are not a full-year result. Airport codes with few rows in that slice are unstable. The 0.5 cutoff was not tuned.

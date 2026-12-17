@@ -1,5 +1,5 @@
 app = "flight-delay-prediction"
-primary_region = "syd"
+primary_region = "sin"
 
 [build]
   dockerfile = "Dockerfile"
