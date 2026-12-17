@@ -50,13 +50,17 @@ Selected model: XGBoost `max_depth=6`, `n_estimators=120`, `learning_rate=0.1`. 
 
 ## Run the API
 
-Python 3.11. From the repository root:
+Python 3.11. From the repository root, create a virtual environment and install the pinned dependencies:
 
 ```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python src/train.py
 python src/predict.py
 ```
+
+On bash the activate command is `source .venv/bin/activate`. `.venv/` stays out of git.
 
 `train.py` reads `data/flights.csv`, which you download yourself. If that file is absent, skip training and use the saved pipeline.
 
