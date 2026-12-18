@@ -1,40 +1,113 @@
-# Flight arrival delay risk
+# Flight delay risk
 
-Score whether a US domestic flight will arrive more than 15 minutes late. The score is computed from information that is known before departure. The product is the risk score itself.
+![Night runway — flight delay risk hero](docs/images/readme-hero-banner.jpg)
+
+**One flight in. A delay probability out.** Binary score for whether a US domestic flight arrives more than 15 minutes late, using only what is known before departure.
+
+**Capstone 1 (Machine Learning Zoomcamp 2026).** The product is the score itself.
+
+**Live page:** https://flight-delay-prediction.fly.dev/
+
+## For reviewers (start here)
+
+1. **Live page:** https://flight-delay-prediction.fly.dev/ — open it, leave the sample flight, choose **Score this flight**. The documented low example returns `0.062`.
+2. **Health:** https://flight-delay-prediction.fly.dev/health
+3. **How the model was chosen:** [Model](#model) and [`src/compare_models.py`](src/compare_models.py)
+4. **Run without retraining:** [Quick start](#quick-start) — the saved pipeline is already in the repo. The CSV is not.
+
+A push to `main` does **not** redeploy the live machine. The URL serves the last Fly deploy. See [Deploy](#deploy).
+
+## Mission
+
+**Show the delay risk before departure.**
+
+The page takes one scheduled flight and returns one probability. There is no admin console on this service. Training stays on your machine. The cloud image only loads `models/delay_pipeline.joblib`.
+
+## Table of contents
+
+- [For reviewers (start here)](#for-reviewers-start-here)
+- [Mission](#mission)
+- [Problem](#problem)
+- [Data](#data)
+- [Status](#status)
+- [Quick demo](#quick-demo)
+- [Model](#model)
+- [Quick start](#quick-start)
+- [Architecture](#architecture)
+- [Project structure](#project-structure)
+- [Screenshots](#screenshots)
+- [Deploy](#deploy)
+- [Limits](#limits)
+- [Evaluation](#evaluation)
+- [License](#license)
+
+---
 
 ## Problem
 
-Airline operations need a signal before the aircraft leaves. The question is whether this flight will arrive more than 15 minutes late. The model is a binary classifier trained on the public 2015 on-time performance table. Training is a script. Scoring is a small HTTP service. The same service runs in Docker.
+Airline operations need a signal before the aircraft leaves: will this flight arrive more than 15 minutes late?
 
-Out of scope: car price, telco churn, credit risk, and clothing. This is not an add-on for a booking site.
+This repository trains a binary classifier on the public 2015 on-time table, exports that training to a script, and serves the saved pipeline from one FastAPI process. Docker runs the same process. The live page is that process.
 
-## Target and sample
+Out of scope for this capstone: car price, telco churn, credit risk, and clothing. This is not an add-on on a booking site.
 
-- Source file: [2015 Flight Delays and Cancellations](https://www.kaggle.com/datasets/usdot/flight-delays), `flights.csv`. The full file is not in this repository. See `data/README.md`.
-- Rows used: the first 200,000 rows of that file. In this file those rows are 1–13 January 2015. This is not a random sample and not a full-year sample.
-- Label: `delayed = 1` when `ARRIVAL_DELAY > 15`. Otherwise `0`.
-- Rows with a missing `ARRIVAL_DELAY` are left out of training. In this slice that is 5,599 rows (cancelled flights plus diverted flights).
-- Split: 60% train, 20% validation, 20% test, `random_state=1`. Train 116,640 rows, validation 38,880, test 38,881.
+[↑ Contents](#table-of-contents)
 
-## Inputs
+---
 
-Used:
+## Data
 
-- `AIRLINE`
-- `ORIGIN_AIRPORT`
-- `DESTINATION_AIRPORT`
-- hour of `SCHEDULED_DEPARTURE`
-- hour of `SCHEDULED_ARRIVAL`
-- `DISTANCE`
-- `DAY_OF_WEEK`
+Per the [course project rules](https://github.com/DataTalksClub/machine-learning-zoomcamp/blob/main/projects/README.md), the CSV is not in git. Download instructions: [`data/README.md`](data/README.md).
 
-`SCHEDULED_TIME` moves with `DISTANCE` (correlation about 0.98), so the draft keeps distance only. `DAY_OF_WEEK` 3 appears on only one date inside these 13 days.
+| Item | Detail |
+|------|--------|
+| Source | [2015 Flight Delays and Cancellations](https://www.kaggle.com/datasets/usdot/flight-delays), `flights.csv` |
+| Rows used | The first 200,000 rows. In this file that is 1–13 January 2015. Not a random sample and not a full year |
+| Label | `delayed = 1` when `ARRIVAL_DELAY > 15`, else `0` |
+| Left out | 5,599 rows with a missing `ARRIVAL_DELAY` (cancelled plus diverted) |
+| Split | 60% train, 20% validation, 20% test, `random_state=1`. Train 116,640, validation 38,880, test 38,881 |
 
-Not used as inputs: the five delay-cause minute columns, `CANCELLATION_REASON`, `CANCELLED`, `DIVERTED`, actual departure and arrival times, and actual airborne time. Those are known only after the outcome, or they are the outcome. `ARRIVAL_DELAY` is used only to build the label.
+Inputs known before departure: `AIRLINE`, `ORIGIN_AIRPORT`, `DESTINATION_AIRPORT`, hour of `SCHEDULED_DEPARTURE`, hour of `SCHEDULED_ARRIVAL`, `DISTANCE`, `DAY_OF_WEEK`.
+
+`SCHEDULED_TIME` moves with `DISTANCE` (correlation about 0.98), so the model keeps distance only. Not used as inputs: delay-cause minutes, `CANCELLATION_REASON`, `CANCELLED`, `DIVERTED`, and actual departure, airborne, and arrival times. `ARRIVAL_DELAY` builds the label only.
+
+[↑ Contents](#table-of-contents)
+
+---
+
+## Status
+
+**Scoring service is public.** The page, `/health`, and `/predict` answer on Fly in Singapore. The machine stops when idle and starts on the next request, so the first call can be slow.
+
+**What a push does:** it updates this GitHub repository only. It does not rebuild the Fly machine. [`render.yaml`](render.yaml) is in the repo. A Render service was not created from this browser.
+
+[↑ Contents](#table-of-contents)
+
+---
+
+## Quick demo
+
+Open https://flight-delay-prediction.fly.dev/ and score the prefilled flight.
+
+```json
+{"AIRLINE":"DL","ORIGIN_AIRPORT":"ATL","DESTINATION_AIRPORT":"SLC","DAY_OF_WEEK":4,"SCHEDULED_DEPARTURE":800,"SCHEDULED_ARRIVAL":1030,"DISTANCE":1590}
+```
+
+Response:
+
+```json
+{"delay_probability":0.062,"delayed":0}
+```
+
+`SCHEDULED_DEPARTURE` and `SCHEDULED_ARRIVAL` are HHMM integers. `delayed` is 1 when the probability is at least 0.5. The page draws the amber line only in that case. This example stays on the sky-blue score.
+
+[↑ Contents](#table-of-contents)
+
+---
 
 ## Model
 
-Compared on the validation ROC-AUC, same split and same inputs:
+Same split, same inputs, validation ROC-AUC. Re-run: `python src/compare_models.py`. That script does not replace the saved pipeline.
 
 | Model | Setting | Validation ROC-AUC |
 |---|---|---:|
@@ -46,69 +119,116 @@ Compared on the validation ROC-AUC, same split and same inputs:
 | XGBoost | depth 3, 120 trees | 0.6977 |
 | XGBoost | depth 6, 120 trees | 0.7154 |
 
-Selected model: XGBoost `max_depth=6`, `n_estimators=120`, `learning_rate=0.1`. Validation ROC-AUC 0.7154. Test ROC-AUC, measured once after selection, 0.7263.
+Selected model: XGBoost `max_depth=6`, `n_estimators=120`, `learning_rate=0.1`. Test ROC-AUC, measured once after selection, **0.7263**.
 
-`src/compare_models.py` fits those candidates again and writes `models/compare_metrics.json`. It does not replace `models/delay_pipeline.joblib`. `src/train.py` fits the selected pipeline and writes that file. The checked-in artifact matches the two selected scores.
+`src/train.py` fits that pipeline and writes `models/delay_pipeline.joblib`. `src/score_report.py` only reads it. At cutoff 0.5, test precision is **0.6425** and test recall is **0.2150**. Shuffling one validation column at a time drops ROC-AUC most for `AIRLINE`, then `DAY_OF_WEEK`, `ORIGIN_AIRPORT`, `DESTINATION_AIRPORT`, arrival hour, departure hour, and `DISTANCE`. Numbers: [`models/score_report.json`](models/score_report.json).
 
-At the fixed cutoff 0.5, `src/score_report.py` reads the saved pipeline. Test precision is 0.6425 and test recall is 0.2150. Shuffling one validation column at a time drops ROC-AUC most for `AIRLINE`, then `DAY_OF_WEEK`, `ORIGIN_AIRPORT`, `DESTINATION_AIRPORT`, arrival hour, departure hour, and `DISTANCE`. The numbers are in `models/score_report.json`. Logistic `C` runs warn that `lbfgs` stops at 400 iterations because `DISTANCE` is not scaled. The ranking above is unchanged.
+Logistic `C` runs warn that `lbfgs` stops at 400 iterations because `DISTANCE` is not scaled. The ranking above is unchanged.
 
-## Run the API
+[↑ Contents](#table-of-contents)
 
-Python 3.11. From the repository root, create a virtual environment and install the pinned dependencies:
+---
+
+## Quick start
+
+Python 3.11. From the clone root. The CSV is required only if you retrain.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python src/train.py
-python src/compare_models.py
-python src/score_report.py
 python src/predict.py
 ```
 
-On bash the activate command is `source .venv/bin/activate`. `.venv/` stays out of git.
+On bash: `source .venv/bin/activate`. `.venv/` stays out of git.
 
-`train.py` reads `data/flights.csv`, which you download yourself. If that file is absent, skip training and use the saved pipeline.
+Open http://127.0.0.1:9696/ . `GET /health` and `POST /predict` are the API. `GET /` is the scoring page.
 
-Service: http://127.0.0.1:9696
+Retrain and compare, after `data/flights.csv` is in place:
 
-`GET /` is the scoring page. `GET /health` and `POST /predict` stay the API.
-
-```http
-GET /health
-POST /predict
+```powershell
+python src/train.py
+python src/compare_models.py
+python src/score_report.py
 ```
 
-```json
-{"AIRLINE":"DL","ORIGIN_AIRPORT":"ATL","DESTINATION_AIRPORT":"SLC","DAY_OF_WEEK":4,"SCHEDULED_DEPARTURE":800,"SCHEDULED_ARRIVAL":1030,"DISTANCE":1590}
+[↑ Contents](#table-of-contents)
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  U["Browser"] --> P["FastAPI :9696"]
+  P --> H["GET /"]
+  P --> A["POST /predict"]
+  A --> M[("delay_pipeline.joblib")]
+  T["train.py offline"] -.-> M
 ```
 
-`SCHEDULED_DEPARTURE` and `SCHEDULED_ARRIVAL` are HHMM integers. The response for this body is:
+The live machine runs that same process. Training does not run in the cloud.
 
-```json
-{"delay_probability":0.062,"delayed":0}
+[↑ Contents](#table-of-contents)
+
+---
+
+## Project structure
+
+```text
+src/train.py            # fit the selected XGBoost pipeline
+src/compare_models.py   # logistic, random forest, XGBoost on one split
+src/score_report.py     # precision, recall, column shuffle on the saved pipeline
+src/predict.py          # GET /, GET /health, POST /predict
+static/index.html       # scoring page
+models/                 # joblib, metrics JSON
+notebooks/eda_day1.ipynb
+data/README.md          # how to get flights.csv
+Dockerfile
+fly.toml
+render.yaml
 ```
 
-`delayed` is 1 when the probability is at least 0.5. The probability is the score.
+[↑ Contents](#table-of-contents)
 
-## Docker
+---
+
+## Screenshots
+
+Live page on Fly, 18 December 2026. Sample flight DL ATL → SLC, day 4, departure 0800, arrival 1030, 1590 miles. Score **0.062**. No amber line, because the probability is under 0.5.
+
+https://flight-delay-prediction.fly.dev/
+
+![Scoring page — delay probability 0.062](docs/images/scoring-page.png)
+
+[↑ Contents](#table-of-contents)
+
+---
+
+## Deploy
+
+**Fly (what is live):** app `flight-delay-prediction`, region `sin`, port 9696, 1 GB shared CPU. The image is built on the author machine with `flyctl deploy --local-only`. The machine uses `min_machines_running = 0`, so it stops when idle.
 
 ```powershell
 docker build -t flight-delay .
 docker run --rm -p 9696:9696 flight-delay
 ```
 
-The image copies `src/` and `models/delay_pipeline.joblib`. It does not copy the CSV. A local run of this image returned the same `/health` and the same example prediction as above.
+The image copies `src/`, `static/`, and `models/delay_pipeline.joblib`. It does not copy the CSV. A local container returned the same `/health` body and the same `0.062` example.
 
-## Live service
+**Render:** [`render.yaml`](render.yaml) describes a Docker web service with health check `/health`. No Render URL is claimed here.
 
-https://flight-delay-prediction.fly.dev
+[↑ Contents](#table-of-contents)
 
-`GET /` is the scoring page. `GET /health` returns `{"status":"ok"}`. The example `POST /predict` above returns `{"delay_probability":0.062,"delayed":0}`. The page shows that probability, and the amber line only when the probability is at least 0.5. The machine runs in Singapore. It stops when idle and starts again on the next request.
+---
 
 ## Limits
 
-The metrics describe the first 200,000 rows of the 2015 file, which cover 1–13 January only. They are not a full-year result. Airport codes with few rows in that slice are unstable. The 0.5 cutoff was not tuned. At that cutoff the selected model flags few flights, so recall stays near 0.22.
+The metrics describe 1–13 January 2015 only. They are not a full-year result. Rare airport codes in that slice are unstable. The 0.5 cutoff was not tuned. At that cutoff the model flags few flights, so recall stays near 0.22.
+
+[↑ Contents](#table-of-contents)
+
+---
 
 ## Evaluation
 
@@ -116,14 +236,24 @@ Course criteria: [projects README](https://github.com/DataTalksClub/machine-lear
 
 | # | Criterion | Max | Score | Evidence |
 |---|---|---:|---:|---|
-| 1 | Problem description | 2 | 0 | This README, problem and how the score is used |
-| 2 | EDA | 2 | 0 | `notebooks/eda_day1.ipynb`, column shuffle in `models/score_report.json` |
-| 3 | Model training | 3 | 0 | `src/compare_models.py`, `models/compare_metrics.json` |
-| 4 | Export notebook to script | 1 | 0 | `src/train.py` |
-| 5 | Reproducibility | 1 | 0 | This README and `data/README.md` |
-| 6 | Model deployment | 1 | 0 | `src/predict.py`, `GET /`, `GET /health`, `POST /predict` |
-| 7 | Dependency and environment | 2 | 0 | `requirements.txt` and the venv steps above |
-| 8 | Containerization | 2 | 0 | `Dockerfile` and the Docker commands above |
-| 9 | Cloud deployment | 2 | 0 | https://flight-delay-prediction.fly.dev |
+| 1 | Problem description | 2 | 0 | [Problem](#problem) |
+| 2 | EDA | 2 | 0 | [`notebooks/eda_day1.ipynb`](notebooks/eda_day1.ipynb), column shuffle in [`models/score_report.json`](models/score_report.json) |
+| 3 | Model training | 3 | 0 | [Model](#model), [`src/compare_models.py`](src/compare_models.py) |
+| 4 | Export notebook to script | 1 | 0 | [`src/train.py`](src/train.py) |
+| 5 | Reproducibility | 1 | 0 | [Quick start](#quick-start), [`data/README.md`](data/README.md) |
+| 6 | Model deployment | 1 | 0 | [`src/predict.py`](src/predict.py), live `GET /` and `POST /predict` |
+| 7 | Dependency and environment | 2 | 0 | [`requirements.txt`](requirements.txt), venv steps above |
+| 8 | Containerization | 2 | 0 | [`Dockerfile`](Dockerfile), [Deploy](#deploy) |
+| 9 | Cloud deployment | 2 | 0 | https://flight-delay-prediction.fly.dev/ |
 | — | Total | 16 | 0 | |
 | 10 | Peer review | 3 | 0 | After the course form opens |
+
+[↑ Contents](#table-of-contents)
+
+---
+
+## License
+
+The 2015 on-time table belongs to its publishers (US DOT / the Kaggle dataset). Their terms apply. A code license is not set in this repository yet.
+
+[↑ Contents](#table-of-contents)
