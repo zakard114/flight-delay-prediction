@@ -1,0 +1,54 @@
+{
+  "artifact": "models/delay_pipeline.joblib",
+  "train_metrics": "models/train_metrics.json",
+  "val_roc_auc": 0.7154,
+  "test_roc_auc": 0.7263,
+  "validation_at_0_5": {
+    "cutoff": 0.5,
+    "precision": 0.63,
+    "recall": 0.2174,
+    "true_negative": 25729,
+    "false_positive": 1489,
+    "false_negative": 9127,
+    "true_positive": 2535
+  },
+  "test_at_0_5": {
+    "cutoff": 0.5,
+    "precision": 0.6425,
+    "recall": 0.215,
+    "true_negative": 26013,
+    "false_positive": 1375,
+    "false_negative": 9022,
+    "true_positive": 2471
+  },
+  "validation_column_auc_drop": [
+    {
+      "column": "AIRLINE",
+      "val_auc_drop": 0.0585
+    },
+    {
+      "column": "DAY_OF_WEEK",
+      "val_auc_drop": 0.0414
+    },
+    {
+      "column": "ORIGIN_AIRPORT",
+      "val_auc_drop": 0.0398
+    },
+    {
+      "column": "DESTINATION_AIRPORT",
+      "val_auc_drop": 0.025
+    },
+    {
+      "column": "arr_hour",
+      "val_auc_drop": 0.0235
+    },
+    {
+      "column": "dep_hour",
+      "val_auc_drop": 0.0213
+    },
+    {
+      "column": "DISTANCE",
+      "val_auc_drop": 0.0042
+    }
+  ]
+}

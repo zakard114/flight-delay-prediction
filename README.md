@@ -38,15 +38,19 @@ Compared on the validation ROC-AUC, same split and same inputs:
 
 | Model | Setting | Validation ROC-AUC |
 |---|---|---:|
-| Logistic regression | `C` 0.1, 1, and 10 | 0.684 |
-| Random forest | depth 12, 80 trees | 0.690 |
-| Random forest | depth 20, 80 trees | 0.701 |
-| XGBoost | depth 3, 120 trees | 0.698 |
-| XGBoost | depth 6, 120 trees | 0.715 |
+| Logistic regression | `C=0.1` | 0.6835 |
+| Logistic regression | `C=1` | 0.6839 |
+| Logistic regression | `C=10` | 0.6840 |
+| Random forest | depth 12, 80 trees | 0.6896 |
+| Random forest | depth 20, 80 trees | 0.7008 |
+| XGBoost | depth 3, 120 trees | 0.6977 |
+| XGBoost | depth 6, 120 trees | 0.7154 |
 
-Selected model: XGBoost `max_depth=6`, `n_estimators=120`, `learning_rate=0.1`. Validation ROC-AUC 0.715. Test ROC-AUC, measured once after selection, 0.726.
+Selected model: XGBoost `max_depth=6`, `n_estimators=120`, `learning_rate=0.1`. Validation ROC-AUC 0.7154. Test ROC-AUC, measured once after selection, 0.7263.
 
-`src/train.py` fits that pipeline again and writes `models/delay_pipeline.joblib`. The checked-in artifact matches those two scores.
+`src/compare_models.py` fits those candidates again and writes `models/compare_metrics.json`. It does not replace `models/delay_pipeline.joblib`. `src/train.py` fits the selected pipeline and writes that file. The checked-in artifact matches the two selected scores.
+
+At the fixed cutoff 0.5, `src/score_report.py` reads the saved pipeline. Test precision is 0.6425 and test recall is 0.2150. Shuffling one validation column at a time drops ROC-AUC most for `AIRLINE`, then `DAY_OF_WEEK`, `ORIGIN_AIRPORT`, `DESTINATION_AIRPORT`, arrival hour, departure hour, and `DISTANCE`. The numbers are in `models/score_report.json`. Logistic `C` runs warn that `lbfgs` stops at 400 iterations because `DISTANCE` is not scaled. The ranking above is unchanged.
 
 ## Run the API
 
@@ -57,6 +61,8 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python src/train.py
+python src/compare_models.py
+python src/score_report.py
 python src/predict.py
 ```
 
@@ -102,4 +108,22 @@ https://flight-delay-prediction.fly.dev
 
 ## Limits
 
-The metrics describe the first 200,000 rows of the 2015 file, which cover 1–13 January only. They are not a full-year result. Airport codes with few rows in that slice are unstable. The 0.5 cutoff was not tuned.
+The metrics describe the first 200,000 rows of the 2015 file, which cover 1–13 January only. They are not a full-year result. Airport codes with few rows in that slice are unstable. The 0.5 cutoff was not tuned. At that cutoff the selected model flags few flights, so recall stays near 0.22.
+
+## Evaluation
+
+Course criteria: [projects README](https://github.com/DataTalksClub/machine-learning-zoomcamp/blob/main/projects/README.md). The score column stays 0 until the author closes it. A reviewer scores the evidence directly.
+
+| # | Criterion | Max | Score | Evidence |
+|---|---|---:|---:|---|
+| 1 | Problem description | 2 | 0 | This README, problem and how the score is used |
+| 2 | EDA | 2 | 0 | `notebooks/eda_day1.ipynb`, column shuffle in `models/score_report.json` |
+| 3 | Model training | 3 | 0 | `src/compare_models.py`, `models/compare_metrics.json` |
+| 4 | Export notebook to script | 1 | 0 | `src/train.py` |
+| 5 | Reproducibility | 1 | 0 | This README and `data/README.md` |
+| 6 | Model deployment | 1 | 0 | `src/predict.py`, `GET /`, `GET /health`, `POST /predict` |
+| 7 | Dependency and environment | 2 | 0 | `requirements.txt` and the venv steps above |
+| 8 | Containerization | 2 | 0 | `Dockerfile` and the Docker commands above |
+| 9 | Cloud deployment | 2 | 0 | https://flight-delay-prediction.fly.dev |
+| — | Total | 16 | 0 | |
+| 10 | Peer review | 3 | 0 | After the course form opens |
