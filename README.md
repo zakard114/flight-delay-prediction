@@ -35,7 +35,7 @@ The page takes one scheduled flight and returns one probability. There is no adm
 - [Quick start](#quick-start)
 - [Architecture](#architecture)
 - [Project structure](#project-structure)
-- [Screenshots](#screenshots)
+- [Scoring page](#scoring-page)
 - [Deploy](#deploy)
 - [Limits](#limits)
 - [Evaluation](#evaluation)
@@ -158,16 +158,26 @@ python src/score_report.py
 
 ## Architecture
 
+![Live path — Browser → FastAPI → delay_pipeline.joblib](docs/images/architecture/live-path.png)
+
+**Live path (diagram):** User → Fly FastAPI → `static/index.html` scoring page → `GET /health` and `POST /predict` → read `models/delay_pipeline.joblib` baked into the image. Training does not run on Fly.
+
+**Request path (short):** enter the scheduled flight → **Score this flight** → `POST /predict` → `delay_probability` and `delayed` → the page draws the probability and the bar. The amber **High delay risk** line appears only when the probability is at least 0.5.
+
+Technical graph (compact — left-to-right):
+
 ```mermaid
 flowchart LR
-  U["Browser"] --> P["FastAPI :9696"]
-  P --> H["GET /"]
+  U["User"] --> B["Browser static/"]
+  B --> P["FastAPI :9696"]
+  P --> H["GET /health"]
   P --> A["POST /predict"]
   A --> M[("delay_pipeline.joblib")]
   T["train.py offline"] -.-> M
+  F["Fly"] --> P
 ```
 
-The live machine runs that same process. Training does not run in the cloud.
+Step-by-step Mermaid (TD) and ASCII: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 [↑ Contents](#table-of-contents)
 
@@ -181,6 +191,7 @@ src/compare_models.py   # logistic, random forest, XGBoost on one split
 src/score_report.py     # precision, recall, column shuffle on the saved pipeline
 src/predict.py          # GET /, GET /health, POST /predict
 static/index.html       # scoring page
+docs/                   # architecture, numbered scoring-page capture
 models/                 # joblib, metrics JSON
 notebooks/eda_day1.ipynb
 data/README.md          # how to get flights.csv
@@ -193,13 +204,27 @@ render.yaml
 
 ---
 
-## Screenshots
+## Scoring page
 
-Live page on Fly, 18 December 2026. Sample flight DL ATL → SLC, day 4, departure 0800, arrival 1030, 1590 miles. Score **0.062**. No amber line, because the probability is under 0.5.
+### Scoring page (numbered callouts)
 
+Live page on Fly, 19 December 2026. Sample flight DL ATL → SLC, day 4, departure 0800, arrival 1030, 1590 miles. Score **0.062**.
 https://flight-delay-prediction.fly.dev/
 
-![Scoring page — delay probability 0.062](docs/images/scoring-page.png)
+![Scoring page — numbered callouts](docs/images/scoring-page-callouts.png)
+
+> Capture of the live Fly page after **Score this flight**. The amber **High delay risk** line is not in this frame, because 0.062 is under 0.5.
+
+| # | UI element | What it does |
+|---|------------|--------------|
+| 1 | Title and pre-departure note | Names the product and says the score uses only what is known before departure |
+| 2 | Service status | `GET /health`. This capture shows **Service is up.** |
+| 3 | Flight inputs | Airline, day of week, origin, destination, scheduled departure, scheduled arrival, distance |
+| 4 | Score this flight | Sends those fields to `POST /predict` |
+| 5 | Delay probability | `delay_probability` from the API. This example is **0.062** |
+| 6 | Probability bar | The same probability drawn as a bar. Sky blue while the score stays under 0.5 |
+
+Markers **1–6** match [`docs/images/marker_coords.json`](docs/images/marker_coords.json). Plain capture: [`docs/images/scoring-page-plain.png`](docs/images/scoring-page-plain.png).
 
 [↑ Contents](#table-of-contents)
 
