@@ -4,7 +4,7 @@ The summary infographic and request path also appear on the [repository README](
 
 ![Live scoring path — browser, FastAPI, saved pipeline](images/architecture/live-path.png)
 
-**Live path:** User → Fly FastAPI → `static/index.html` scoring page → `GET /health` and `POST /predict` → `models/delay_pipeline.joblib`. The cloud process does not train.
+**Live path:** User → Render or Fly FastAPI → `static/index.html` scoring page → `GET /health` and `POST /predict` → `models/delay_pipeline.joblib`. The cloud process does not train.
 
 **Request path:** enter the scheduled flight → **Score this flight** → `POST /predict` → `delay_probability` and `delayed` → the page draws the probability and the bar. The amber **High delay risk** line appears only when the probability is at least 0.5.
 
@@ -20,6 +20,7 @@ flowchart TD
   Predict --> API
   API --> Model[("models/delay_pipeline.joblib")]
   Train["Offline src/train.py"] -.-> Model
+  Render["Render flight-delay-prediction-yrx2"] --> API
   Fly["Fly flight-delay-prediction"] --> API
 ```
 

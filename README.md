@@ -6,16 +6,16 @@
 
 **Capstone 1 (Machine Learning Zoomcamp 2026).** The product is the score itself.
 
-**Live page:** https://flight-delay-prediction.fly.dev/
+**Live page:** https://flight-delay-prediction-yrx2.onrender.com/
 
 ## For reviewers (start here)
 
-1. **Live page:** https://flight-delay-prediction.fly.dev/ — open it, leave the sample flight, choose **Score this flight**. The documented low example returns `0.062`.
-2. **Health:** https://flight-delay-prediction.fly.dev/health
+1. **Live page:** https://flight-delay-prediction-yrx2.onrender.com/ — open it, leave the sample flight, choose **Score this flight**. The documented low example returns `0.062`. Fly remains at https://flight-delay-prediction.fly.dev/.
+2. **Health:** https://flight-delay-prediction-yrx2.onrender.com/health
 3. **How the model was chosen:** [Model](#model) and [`src/compare_models.py`](src/compare_models.py)
 4. **Run without retraining:** [Quick start](#quick-start) — the saved pipeline is already in the repo. The CSV is not.
 
-A push to `main` does **not** redeploy the live machine. The URL serves the last Fly deploy. See [Deploy](#deploy).
+A push to `main` rebuilds the Render service. Fly still serves the last `flyctl deploy`. See [Deploy](#deploy).
 
 ## Mission
 
@@ -77,9 +77,9 @@ Inputs known before departure: `AIRLINE`, `ORIGIN_AIRPORT`, `DESTINATION_AIRPORT
 
 ## Status
 
-**Scoring service is public.** The page, `/health`, and `/predict` answer on Fly in Singapore. The machine stops when idle and starts on the next request, so the first call can be slow.
+**Scoring service is public.** The page, `/health`, and `/predict` answer on Render at https://flight-delay-prediction-yrx2.onrender.com/. Fly remains at https://flight-delay-prediction.fly.dev/. Both can cold-start, so the first call can be slow.
 
-**What a push does:** it updates this GitHub repository only. It does not rebuild the Fly machine. [`render.yaml`](render.yaml) is in the repo. A Render service was not created from this browser.
+**What a push does:** a push to `main` rebuilds the Render service. Fly still serves the last `flyctl deploy`.
 
 [↑ Contents](#table-of-contents)
 
@@ -87,7 +87,7 @@ Inputs known before departure: `AIRLINE`, `ORIGIN_AIRPORT`, `DESTINATION_AIRPORT
 
 ## Quick demo
 
-Open https://flight-delay-prediction.fly.dev/ and score the prefilled flight.
+Open https://flight-delay-prediction-yrx2.onrender.com/ and score the prefilled flight.
 
 ```json
 {"AIRLINE":"DL","ORIGIN_AIRPORT":"ATL","DESTINATION_AIRPORT":"SLC","DAY_OF_WEEK":4,"SCHEDULED_DEPARTURE":800,"SCHEDULED_ARRIVAL":1030,"DISTANCE":1590}
@@ -160,7 +160,7 @@ python src/score_report.py
 
 ![Live scoring path — browser, FastAPI, saved pipeline](docs/images/architecture/live-path.png)
 
-**Live path (diagram):** User → Fly FastAPI → scoring page → `GET /health` and `POST /predict` → read `models/delay_pipeline.joblib` baked into the image. Training does not run on Fly.
+**Live path (diagram):** User → Render or Fly FastAPI → scoring page → `GET /health` and `POST /predict` → read `models/delay_pipeline.joblib` baked into the image. Training does not run in the cloud.
 
 **Request path (short):** enter the scheduled flight → **Score this flight** → `POST /predict` → `delay_probability` and `delayed` → the page draws the probability and the bar. The amber **High delay risk** line appears only when the probability is at least 0.5.
 
@@ -209,7 +209,7 @@ render.yaml
 
 ### Scoring page (numbered callouts)
 
-Scoring panel, 19 December 2026. Sample flight DL ATL → SLC, day 4, departure 0800, arrival 1030, 1590 miles. `POST /predict` returned `{"delay_probability":0.062,"delayed":0}`, and the panel drew **6.2%**. The live Fly page returns the same `0.062` for that sample.
+Scoring panel, 19 December 2026. Sample flight DL ATL → SLC, day 4, departure 0800, arrival 1030, 1590 miles. `POST /predict` returned `{"delay_probability":0.062,"delayed":0}`, and the panel drew **6.2%**. The live Render page returns the same `0.062` for that sample.
 
 ![Scoring page — numbered callouts](docs/images/scoring-page-callouts.png)
 
@@ -241,7 +241,7 @@ docker run --rm -p 9696:9696 flight-delay
 
 The image copies `src/`, `static/`, and `models/delay_pipeline.joblib`. It does not copy the CSV. A local container returned the same `/health` body and the same `0.062` example.
 
-**Render:** [`render.yaml`](render.yaml) describes a Docker web service with health check `/health`. No Render URL is claimed here.
+**Render (what is live):** https://flight-delay-prediction-yrx2.onrender.com/ — Docker web service from [`render.yaml`](render.yaml), oregon, free plan, health check `/health`. The service name is `flight-delay-prediction-yrx2` because `flight-delay-prediction` was already taken. On 19 December 2026, `/health` returned `{"status":"ok"}` and the sample flight returned `{"delay_probability":0.062,"delayed":0}`. The free plan can cold-start.
 
 [↑ Contents](#table-of-contents)
 
@@ -257,20 +257,20 @@ The metrics describe 1–13 January 2015 only. They are not a full-year result. 
 
 ## Evaluation
 
-Course criteria: [projects README](https://github.com/DataTalksClub/machine-learning-zoomcamp/blob/main/projects/README.md). The score column stays 0 until the author closes it. A reviewer scores the evidence directly.
+Course criteria: [projects README](https://github.com/DataTalksClub/machine-learning-zoomcamp/blob/main/projects/README.md). Scores use that rubric only. A reviewer scores the evidence directly.
 
 | # | Criterion | Max | Score | Evidence |
 |---|---|---:|---:|---|
-| 1 | Problem description | 2 | 0 | [Problem](#problem) |
-| 2 | EDA | 2 | 0 | [`notebooks/eda_day1.ipynb`](notebooks/eda_day1.ipynb), column shuffle in [`models/score_report.json`](models/score_report.json) |
-| 3 | Model training | 3 | 0 | [Model](#model), [`src/compare_models.py`](src/compare_models.py) |
-| 4 | Export notebook to script | 1 | 0 | [`src/train.py`](src/train.py) |
-| 5 | Reproducibility | 1 | 0 | [Quick start](#quick-start), [`data/README.md`](data/README.md) |
-| 6 | Model deployment | 1 | 0 | [`src/predict.py`](src/predict.py), live `GET /` and `POST /predict` |
-| 7 | Dependency and environment | 2 | 0 | [`requirements.txt`](requirements.txt), venv steps above |
-| 8 | Containerization | 2 | 0 | [`Dockerfile`](Dockerfile), [Deploy](#deploy) |
-| 9 | Cloud deployment | 2 | 0 | https://flight-delay-prediction.fly.dev/ |
-| — | Total | 16 | 0 | |
+| 1 | Problem description | 2 | 2 | [Problem](#problem): who needs the score, `ARRIVAL_DELAY > 15`, and what is out of scope |
+| 2 | EDA | 2 | 2 | [`notebooks/eda_day1.ipynb`](notebooks/eda_day1.ipynb): missing values, target, leakage, seeded split; column shuffle in [`models/score_report.json`](models/score_report.json) |
+| 3 | Model training | 3 | 3 | [Model](#model), [`src/compare_models.py`](src/compare_models.py): logistic, random forest, XGBoost; winner XGBoost, validation 0.7154, test 0.7263 |
+| 4 | Export notebook to script | 1 | 1 | [`src/train.py`](src/train.py) → [`models/delay_pipeline.joblib`](models/delay_pipeline.joblib) |
+| 5 | Reproducibility | 1 | 1 | [Quick start](#quick-start), [`data/README.md`](data/README.md), `random_state=1` |
+| 6 | Model deployment | 1 | 1 | [`src/predict.py`](src/predict.py), live `GET /` and `POST /predict` |
+| 7 | Dependency and environment | 2 | 2 | [`requirements.txt`](requirements.txt) pins and the venv steps in [Quick start](#quick-start) |
+| 8 | Containerization | 2 | 2 | [`Dockerfile`](Dockerfile), [Deploy](#deploy): `docker build` / `docker run`; `/health` ok, sample `0.062` |
+| 9 | Cloud deployment | 2 | 2 | Live https://flight-delay-prediction-yrx2.onrender.com/ — `POST /predict` → `0.062`, `delayed=0` |
+| — | Total | 16 | 16 | |
 | 10 | Peer review | 3 | 0 | After the course form opens |
 
 [↑ Contents](#table-of-contents)
