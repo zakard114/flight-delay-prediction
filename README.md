@@ -1,6 +1,6 @@
 # Flight delay risk
 
-![Night runway — flight delay risk hero](docs/images/readme-hero-banner.jpg)
+![Flight delay risk — night flight cover](docs/images/flight-delay-risk-cover.png)
 
 **One flight in. A delay probability out.** Binary score for whether a US domestic flight arrives more than 15 minutes late, using only what is known before departure.
 
