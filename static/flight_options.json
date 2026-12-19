@@ -1,0 +1,1311 @@
+{
+  "source": "First 200,000 rows of flights.csv; names from OpenFlights with optional data/airlines.csv, airports.csv overrides.",
+  "airlines": [
+    {
+      "code": "AA",
+      "label": "American Airlines (AA)"
+    },
+    {
+      "code": "AS",
+      "label": "Alaska Airlines (AS)"
+    },
+    {
+      "code": "B6",
+      "label": "JetBlue Airways (B6)"
+    },
+    {
+      "code": "DL",
+      "label": "Delta Air Lines (DL)"
+    },
+    {
+      "code": "EV",
+      "label": "Atlantic Southeast Airlines (EV)"
+    },
+    {
+      "code": "F9",
+      "label": "Frontier Airlines (F9)"
+    },
+    {
+      "code": "HA",
+      "label": "Hawaiian Airlines (HA)"
+    },
+    {
+      "code": "MQ",
+      "label": "American Eagle Airlines (MQ)"
+    },
+    {
+      "code": "NK",
+      "label": "Spirit Airlines (NK)"
+    },
+    {
+      "code": "OO",
+      "label": "SkyWest (OO)"
+    },
+    {
+      "code": "UA",
+      "label": "United Airlines (UA)"
+    },
+    {
+      "code": "US",
+      "label": "US Airways (US)"
+    },
+    {
+      "code": "VX",
+      "label": "Virgin America (VX)"
+    },
+    {
+      "code": "WN",
+      "label": "Southwest Airlines (WN)"
+    }
+  ],
+  "airports": [
+    {
+      "code": "ABE",
+      "label": "Allentown \u2014 Lehigh Valley International Airport (ABE)"
+    },
+    {
+      "code": "ABI",
+      "label": "Abilene \u2014 Abilene Regional Airport (ABI)"
+    },
+    {
+      "code": "ABQ",
+      "label": "Albuquerque \u2014 Albuquerque International Sunport (ABQ)"
+    },
+    {
+      "code": "ABR",
+      "label": "Aberdeen \u2014 Aberdeen Regional Airport (ABR)"
+    },
+    {
+      "code": "ABY",
+      "label": "Albany \u2014 Southwest Georgia Regional Airport (ABY)"
+    },
+    {
+      "code": "ACT",
+      "label": "Waco \u2014 Waco Regional Airport (ACT)"
+    },
+    {
+      "code": "ACV",
+      "label": "Arcata CA \u2014 California Redwood Coast-Humboldt County Airport (ACV)"
+    },
+    {
+      "code": "ACY",
+      "label": "Atlantic City \u2014 Atlantic City International Airport (ACY)"
+    },
+    {
+      "code": "ADK",
+      "label": "Adak Island \u2014 Adak Airport (ADK)"
+    },
+    {
+      "code": "ADQ",
+      "label": "Kodiak \u2014 Kodiak Airport (ADQ)"
+    },
+    {
+      "code": "AEX",
+      "label": "Alexandria \u2014 Alexandria International Airport (AEX)"
+    },
+    {
+      "code": "AGS",
+      "label": "Bush Field \u2014 Augusta Regional At Bush Field (AGS)"
+    },
+    {
+      "code": "ALB",
+      "label": "Albany \u2014 Albany International Airport (ALB)"
+    },
+    {
+      "code": "ALO",
+      "label": "Waterloo \u2014 Waterloo Regional Airport (ALO)"
+    },
+    {
+      "code": "AMA",
+      "label": "Amarillo \u2014 Rick Husband Amarillo International Airport (AMA)"
+    },
+    {
+      "code": "ANC",
+      "label": "Anchorage \u2014 Ted Stevens Anchorage International Airport (ANC)"
+    },
+    {
+      "code": "APN",
+      "label": "Alpena \u2014 Alpena County Regional Airport (APN)"
+    },
+    {
+      "code": "ASE",
+      "label": "Aspen \u2014 Aspen-Pitkin Co/Sardy Field (ASE)"
+    },
+    {
+      "code": "ATL",
+      "label": "Atlanta \u2014 Hartsfield Jackson Atlanta International Airport (ATL)"
+    },
+    {
+      "code": "ATW",
+      "label": "Appleton \u2014 Appleton International Airport (ATW)"
+    },
+    {
+      "code": "AUS",
+      "label": "Austin \u2014 Austin Bergstrom International Airport (AUS)"
+    },
+    {
+      "code": "AVL",
+      "label": "Asheville \u2014 Asheville Regional Airport (AVL)"
+    },
+    {
+      "code": "AVP",
+      "label": "Scranton \u2014 Wilkes Barre Scranton International Airport (AVP)"
+    },
+    {
+      "code": "AZO",
+      "label": "Kalamazoo \u2014 Kalamazoo Battle Creek International Airport (AZO)"
+    },
+    {
+      "code": "BDL",
+      "label": "Windsor Locks \u2014 Bradley International Airport (BDL)"
+    },
+    {
+      "code": "BET",
+      "label": "Bethel \u2014 Bethel Airport (BET)"
+    },
+    {
+      "code": "BFL",
+      "label": "Bakersfield \u2014 Meadows Field (BFL)"
+    },
+    {
+      "code": "BHM",
+      "label": "Birmingham \u2014 Birmingham-Shuttlesworth International Airport (BHM)"
+    },
+    {
+      "code": "BIL",
+      "label": "Billings \u2014 Billings Logan International Airport (BIL)"
+    },
+    {
+      "code": "BIS",
+      "label": "Bismarck \u2014 Bismarck Municipal Airport (BIS)"
+    },
+    {
+      "code": "BJI",
+      "label": "Bemidji \u2014 Bemidji Regional Airport (BJI)"
+    },
+    {
+      "code": "BLI",
+      "label": "Bellingham \u2014 Bellingham International Airport (BLI)"
+    },
+    {
+      "code": "BMI",
+      "label": "Bloomington \u2014 Central Illinois Regional Airport at Bloomington-Normal (BMI)"
+    },
+    {
+      "code": "BNA",
+      "label": "Nashville \u2014 Nashville International Airport (BNA)"
+    },
+    {
+      "code": "BOI",
+      "label": "Boise \u2014 Boise Air Terminal/Gowen Field (BOI)"
+    },
+    {
+      "code": "BOS",
+      "label": "Boston \u2014 General Edward Lawrence Logan International Airport (BOS)"
+    },
+    {
+      "code": "BPT",
+      "label": "Beaumont \u2014 Southeast Texas Regional Airport (BPT)"
+    },
+    {
+      "code": "BQK",
+      "label": "Brunswick \u2014 Brunswick Golden Isles Airport (BQK)"
+    },
+    {
+      "code": "BQN",
+      "label": "Aguadilla, Puerto Rico \u2014 Rafael Hernandez Airport (BQN)"
+    },
+    {
+      "code": "BRD",
+      "label": "Brainerd \u2014 Brainerd Lakes Regional Airport (BRD)"
+    },
+    {
+      "code": "BRO",
+      "label": "Brownsville \u2014 Brownsville South Padre Island International Airport (BRO)"
+    },
+    {
+      "code": "BRW",
+      "label": "Barrow \u2014 Wiley Post Will Rogers Memorial Airport (BRW)"
+    },
+    {
+      "code": "BTM",
+      "label": "Butte \u2014 Bert Mooney Airport (BTM)"
+    },
+    {
+      "code": "BTR",
+      "label": "Baton Rouge \u2014 Baton Rouge Metropolitan Airport (BTR)"
+    },
+    {
+      "code": "BTV",
+      "label": "Burlington \u2014 Burlington International Airport (BTV)"
+    },
+    {
+      "code": "BUF",
+      "label": "Buffalo \u2014 Buffalo Niagara International Airport (BUF)"
+    },
+    {
+      "code": "BUR",
+      "label": "Burbank \u2014 Bob Hope Airport (BUR)"
+    },
+    {
+      "code": "BWI",
+      "label": "Baltimore \u2014 Baltimore/Washington International Thurgood Marshall Airport (BWI)"
+    },
+    {
+      "code": "BZN",
+      "label": "Bozeman \u2014 Gallatin Field (BZN)"
+    },
+    {
+      "code": "CAE",
+      "label": "Columbia \u2014 Columbia Metropolitan Airport (CAE)"
+    },
+    {
+      "code": "CAK",
+      "label": "Akron \u2014 Akron Canton Regional Airport (CAK)"
+    },
+    {
+      "code": "CDC",
+      "label": "Cedar City \u2014 Cedar City Regional Airport (CDC)"
+    },
+    {
+      "code": "CDV",
+      "label": "Cordova \u2014 Merle K (Mudhole) Smith Airport (CDV)"
+    },
+    {
+      "code": "CEC",
+      "label": "Crescent City \u2014 Jack Mc Namara Field Airport (CEC)"
+    },
+    {
+      "code": "CHA",
+      "label": "Chattanooga \u2014 Lovell Field (CHA)"
+    },
+    {
+      "code": "CHO",
+      "label": "Charlottesville VA \u2014 Charlottesville Albemarle Airport (CHO)"
+    },
+    {
+      "code": "CHS",
+      "label": "Charleston \u2014 Charleston Air Force Base-International Airport (CHS)"
+    },
+    {
+      "code": "CID",
+      "label": "Cedar Rapids \u2014 The Eastern Iowa Airport (CID)"
+    },
+    {
+      "code": "CIU",
+      "label": "Sault Ste Marie \u2014 Chippewa County International Airport (CIU)"
+    },
+    {
+      "code": "CLD",
+      "label": "Carlsbad \u2014 Mc Clellan-Palomar Airport (CLD)"
+    },
+    {
+      "code": "CLE",
+      "label": "Cleveland \u2014 Cleveland Hopkins International Airport (CLE)"
+    },
+    {
+      "code": "CLL",
+      "label": "College Station \u2014 Easterwood Field (CLL)"
+    },
+    {
+      "code": "CLT",
+      "label": "Charlotte \u2014 Charlotte Douglas International Airport (CLT)"
+    },
+    {
+      "code": "CMH",
+      "label": "Columbus \u2014 John Glenn Columbus International Airport (CMH)"
+    },
+    {
+      "code": "CMI",
+      "label": "Champaign \u2014 University of Illinois Willard Airport (CMI)"
+    },
+    {
+      "code": "CMX",
+      "label": "Hancock \u2014 Houghton County Memorial Airport (CMX)"
+    },
+    {
+      "code": "CNY",
+      "label": "Moab \u2014 Canyonlands Field (CNY)"
+    },
+    {
+      "code": "COD",
+      "label": "Cody \u2014 Yellowstone Regional Airport (COD)"
+    },
+    {
+      "code": "COS",
+      "label": "Colorado Springs \u2014 City of Colorado Springs Municipal Airport (COS)"
+    },
+    {
+      "code": "COU",
+      "label": "Columbia \u2014 Columbia Regional Airport (COU)"
+    },
+    {
+      "code": "CPR",
+      "label": "Casper \u2014 Casper-Natrona County International Airport (CPR)"
+    },
+    {
+      "code": "CRP",
+      "label": "Corpus Christi \u2014 Corpus Christi International Airport (CRP)"
+    },
+    {
+      "code": "CRW",
+      "label": "Charleston \u2014 Yeager Airport (CRW)"
+    },
+    {
+      "code": "CSG",
+      "label": "Columbus \u2014 Columbus Metropolitan Airport (CSG)"
+    },
+    {
+      "code": "CVG",
+      "label": "Cincinnati \u2014 Cincinnati Northern Kentucky International Airport (CVG)"
+    },
+    {
+      "code": "CWA",
+      "label": "Wassau \u2014 Central Wisconsin Airport (CWA)"
+    },
+    {
+      "code": "DAB",
+      "label": "Daytona Beach \u2014 Daytona Beach International Airport (DAB)"
+    },
+    {
+      "code": "DAL",
+      "label": "Dallas \u2014 Dallas Love Field (DAL)"
+    },
+    {
+      "code": "DAY",
+      "label": "Dayton \u2014 James M Cox Dayton International Airport (DAY)"
+    },
+    {
+      "code": "DBQ",
+      "label": "Dubuque IA \u2014 Dubuque Regional Airport (DBQ)"
+    },
+    {
+      "code": "DCA",
+      "label": "Washington \u2014 Ronald Reagan Washington National Airport (DCA)"
+    },
+    {
+      "code": "DEN",
+      "label": "Denver \u2014 Denver International Airport (DEN)"
+    },
+    {
+      "code": "DFW",
+      "label": "Dallas-Fort Worth \u2014 Dallas Fort Worth International Airport (DFW)"
+    },
+    {
+      "code": "DHN",
+      "label": "Dothan \u2014 Dothan Regional Airport (DHN)"
+    },
+    {
+      "code": "DIK",
+      "label": "Dickinson \u2014 Dickinson Theodore Roosevelt Regional Airport (DIK)"
+    },
+    {
+      "code": "DLH",
+      "label": "Duluth \u2014 Duluth International Airport (DLH)"
+    },
+    {
+      "code": "DRO",
+      "label": "Durango \u2014 Durango La Plata County Airport (DRO)"
+    },
+    {
+      "code": "DSM",
+      "label": "Des Moines \u2014 Des Moines International Airport (DSM)"
+    },
+    {
+      "code": "DTW",
+      "label": "Detroit \u2014 Detroit Metropolitan Wayne County Airport (DTW)"
+    },
+    {
+      "code": "DVL",
+      "label": "Devils Lake \u2014 Devils Lake Regional Airport (DVL)"
+    },
+    {
+      "code": "EAU",
+      "label": "Eau Claire \u2014 Chippewa Valley Regional Airport (EAU)"
+    },
+    {
+      "code": "ECP",
+      "label": "Panama City \u2014 Northwest Florida Beaches International Airport (ECP)"
+    },
+    {
+      "code": "EGE",
+      "label": "Vail \u2014 Eagle County Regional Airport (EGE)"
+    },
+    {
+      "code": "EKO",
+      "label": "Elko \u2014 Elko Regional Airport (EKO)"
+    },
+    {
+      "code": "ELM",
+      "label": "Elmira \u2014 Elmira Corning Regional Airport (ELM)"
+    },
+    {
+      "code": "ELP",
+      "label": "El Paso \u2014 El Paso International Airport (ELP)"
+    },
+    {
+      "code": "ERI",
+      "label": "Erie \u2014 Erie International Tom Ridge Field (ERI)"
+    },
+    {
+      "code": "ESC",
+      "label": "Escanaba \u2014 Delta County Airport (ESC)"
+    },
+    {
+      "code": "EUG",
+      "label": "Eugene \u2014 Mahlon Sweet Field (EUG)"
+    },
+    {
+      "code": "EVV",
+      "label": "Evansville \u2014 Evansville Regional Airport (EVV)"
+    },
+    {
+      "code": "EWN",
+      "label": "New Bern \u2014 Coastal Carolina Regional Airport (EWN)"
+    },
+    {
+      "code": "EWR",
+      "label": "Newark \u2014 Newark Liberty International Airport (EWR)"
+    },
+    {
+      "code": "EYW",
+      "label": "Key West \u2014 Key West International Airport (EYW)"
+    },
+    {
+      "code": "FAI",
+      "label": "Fairbanks \u2014 Fairbanks International Airport (FAI)"
+    },
+    {
+      "code": "FAR",
+      "label": "Fargo \u2014 Hector International Airport (FAR)"
+    },
+    {
+      "code": "FAT",
+      "label": "Fresno \u2014 Fresno Yosemite International Airport (FAT)"
+    },
+    {
+      "code": "FAY",
+      "label": "Fayetteville \u2014 Fayetteville Regional Grannis Field (FAY)"
+    },
+    {
+      "code": "FCA",
+      "label": "Kalispell \u2014 Glacier Park International Airport (FCA)"
+    },
+    {
+      "code": "FLG",
+      "label": "Flagstaff \u2014 Flagstaff Pulliam Airport (FLG)"
+    },
+    {
+      "code": "FLL",
+      "label": "Fort Lauderdale \u2014 Fort Lauderdale Hollywood International Airport (FLL)"
+    },
+    {
+      "code": "FNT",
+      "label": "Flint \u2014 Bishop International Airport (FNT)"
+    },
+    {
+      "code": "FSD",
+      "label": "Sioux Falls \u2014 Joe Foss Field Airport (FSD)"
+    },
+    {
+      "code": "FSM",
+      "label": "Fort Smith \u2014 Fort Smith Regional Airport (FSM)"
+    },
+    {
+      "code": "FWA",
+      "label": "Fort Wayne \u2014 Fort Wayne International Airport (FWA)"
+    },
+    {
+      "code": "GCC",
+      "label": "Gillette \u2014 Gillette Campbell County Airport (GCC)"
+    },
+    {
+      "code": "GCK",
+      "label": "Garden City \u2014 Garden City Regional Airport (GCK)"
+    },
+    {
+      "code": "GEG",
+      "label": "Spokane \u2014 Spokane International Airport (GEG)"
+    },
+    {
+      "code": "GFK",
+      "label": "Grand Forks \u2014 Grand Forks International Airport (GFK)"
+    },
+    {
+      "code": "GGG",
+      "label": "Longview \u2014 East Texas Regional Airport (GGG)"
+    },
+    {
+      "code": "GJT",
+      "label": "Grand Junction \u2014 Grand Junction Regional Airport (GJT)"
+    },
+    {
+      "code": "GNV",
+      "label": "Gainesville \u2014 Gainesville Regional Airport (GNV)"
+    },
+    {
+      "code": "GPT",
+      "label": "Gulfport \u2014 Gulfport Biloxi International Airport (GPT)"
+    },
+    {
+      "code": "GRB",
+      "label": "Green Bay \u2014 Austin Straubel International Airport (GRB)"
+    },
+    {
+      "code": "GRI",
+      "label": "Grand Island \u2014 Central Nebraska Regional Airport (GRI)"
+    },
+    {
+      "code": "GRK",
+      "label": "Killeen \u2014 Robert Gray  Army Air Field Airport (GRK)"
+    },
+    {
+      "code": "GRR",
+      "label": "Grand Rapids \u2014 Gerald R. Ford International Airport (GRR)"
+    },
+    {
+      "code": "GSO",
+      "label": "Greensboro \u2014 Piedmont Triad International Airport (GSO)"
+    },
+    {
+      "code": "GSP",
+      "label": "Greenville \u2014 Greenville Spartanburg International Airport (GSP)"
+    },
+    {
+      "code": "GTF",
+      "label": "Great Falls \u2014 Great Falls International Airport (GTF)"
+    },
+    {
+      "code": "GTR",
+      "label": "Columbus Mississippi \u2014 Golden Triangle Regional Airport (GTR)"
+    },
+    {
+      "code": "GUC",
+      "label": "Gunnison \u2014 Gunnison Crested Butte Regional Airport (GUC)"
+    },
+    {
+      "code": "GUM",
+      "label": "Agana, Guam \u2014 Antonio B. Won Pat International Airport (GUM)"
+    },
+    {
+      "code": "HDN",
+      "label": "Hayden \u2014 Yampa Valley Airport (HDN)"
+    },
+    {
+      "code": "HIB",
+      "label": "Hibbing \u2014 Range Regional Airport (HIB)"
+    },
+    {
+      "code": "HLN",
+      "label": "Helena \u2014 Helena Regional Airport (HLN)"
+    },
+    {
+      "code": "HNL",
+      "label": "Honolulu \u2014 Daniel K Inouye International Airport (HNL)"
+    },
+    {
+      "code": "HOB",
+      "label": "Hobbs \u2014 Lea County Regional Airport (HOB)"
+    },
+    {
+      "code": "HOU",
+      "label": "Houston \u2014 William P Hobby Airport (HOU)"
+    },
+    {
+      "code": "HPN",
+      "label": "White Plains \u2014 Westchester County Airport (HPN)"
+    },
+    {
+      "code": "HRL",
+      "label": "Harlingen \u2014 Valley International Airport (HRL)"
+    },
+    {
+      "code": "HSV",
+      "label": "Huntsville \u2014 Huntsville International Carl T Jones Field (HSV)"
+    },
+    {
+      "code": "HYS",
+      "label": "Hays \u2014 Hays Regional Airport (HYS)"
+    },
+    {
+      "code": "IAD",
+      "label": "Washington \u2014 Washington Dulles International Airport (IAD)"
+    },
+    {
+      "code": "IAG",
+      "label": "Niagara Falls \u2014 Niagara Falls International Airport (IAG)"
+    },
+    {
+      "code": "IAH",
+      "label": "Houston \u2014 George Bush Intercontinental Houston Airport (IAH)"
+    },
+    {
+      "code": "ICT",
+      "label": "Wichita \u2014 Wichita Eisenhower National Airport (ICT)"
+    },
+    {
+      "code": "IDA",
+      "label": "Idaho Falls \u2014 Idaho Falls Regional Airport (IDA)"
+    },
+    {
+      "code": "ILG",
+      "label": "Wilmington \u2014 New Castle Airport (ILG)"
+    },
+    {
+      "code": "ILM",
+      "label": "Wilmington \u2014 Wilmington International Airport (ILM)"
+    },
+    {
+      "code": "IMT",
+      "label": "Iron Mountain \u2014 Ford Airport (IMT)"
+    },
+    {
+      "code": "IND",
+      "label": "Indianapolis \u2014 Indianapolis International Airport (IND)"
+    },
+    {
+      "code": "INL",
+      "label": "International Falls \u2014 Falls International Airport (INL)"
+    },
+    {
+      "code": "ISN",
+      "label": "Williston \u2014 Sloulin Field International Airport (ISN)"
+    },
+    {
+      "code": "ISP",
+      "label": "Islip \u2014 Long Island Mac Arthur Airport (ISP)"
+    },
+    {
+      "code": "ITO",
+      "label": "Hilo \u2014 Hilo International Airport (ITO)"
+    },
+    {
+      "code": "JAC",
+      "label": "Jacksn Hole \u2014 Jackson Hole Airport (JAC)"
+    },
+    {
+      "code": "JAN",
+      "label": "Jackson \u2014 Jackson-Medgar Wiley Evers International Airport (JAN)"
+    },
+    {
+      "code": "JAX",
+      "label": "Jacksonville \u2014 Jacksonville International Airport (JAX)"
+    },
+    {
+      "code": "JFK",
+      "label": "New York \u2014 John F Kennedy International Airport (JFK)"
+    },
+    {
+      "code": "JLN",
+      "label": "Joplin \u2014 Joplin Regional Airport (JLN)"
+    },
+    {
+      "code": "JMS",
+      "label": "Jamestown \u2014 Jamestown Regional Airport (JMS)"
+    },
+    {
+      "code": "JNU",
+      "label": "Juneau \u2014 Juneau International Airport (JNU)"
+    },
+    {
+      "code": "KOA",
+      "label": "Kona \u2014 Ellison Onizuka Kona International At Keahole Airport (KOA)"
+    },
+    {
+      "code": "KTN",
+      "label": "Ketchikan \u2014 Ketchikan International Airport (KTN)"
+    },
+    {
+      "code": "LAN",
+      "label": "Lansing \u2014 Capital City Airport (LAN)"
+    },
+    {
+      "code": "LAR",
+      "label": "Laramie \u2014 Laramie Regional Airport (LAR)"
+    },
+    {
+      "code": "LAS",
+      "label": "Las Vegas \u2014 McCarran International Airport (LAS)"
+    },
+    {
+      "code": "LAW",
+      "label": "Lawton \u2014 Lawton Fort Sill Regional Airport (LAW)"
+    },
+    {
+      "code": "LAX",
+      "label": "Los Angeles \u2014 Los Angeles International Airport (LAX)"
+    },
+    {
+      "code": "LBB",
+      "label": "Lubbock \u2014 Lubbock Preston Smith International Airport (LBB)"
+    },
+    {
+      "code": "LBE",
+      "label": "Latrobe \u2014 Arnold Palmer Regional Airport (LBE)"
+    },
+    {
+      "code": "LCH",
+      "label": "Lake Charles \u2014 Lake Charles Regional Airport (LCH)"
+    },
+    {
+      "code": "LEX",
+      "label": "Lexington KY \u2014 Blue Grass Airport (LEX)"
+    },
+    {
+      "code": "LFT",
+      "label": "Lafayette \u2014 Lafayette Regional Airport (LFT)"
+    },
+    {
+      "code": "LGA",
+      "label": "New York \u2014 La Guardia Airport (LGA)"
+    },
+    {
+      "code": "LGB",
+      "label": "Long Beach \u2014 Long Beach /Daugherty Field/ Airport (LGB)"
+    },
+    {
+      "code": "LIH",
+      "label": "Lihue \u2014 Lihue Airport (LIH)"
+    },
+    {
+      "code": "LIT",
+      "label": "Little Rock \u2014 Bill & Hillary Clinton National Airport/Adams Field (LIT)"
+    },
+    {
+      "code": "LNK",
+      "label": "Lincoln \u2014 Lincoln Airport (LNK)"
+    },
+    {
+      "code": "LRD",
+      "label": "Laredo \u2014 Laredo International Airport (LRD)"
+    },
+    {
+      "code": "LSE",
+      "label": "La Crosse \u2014 La Crosse Municipal Airport (LSE)"
+    },
+    {
+      "code": "LWS",
+      "label": "Lewiston \u2014 Lewiston Nez Perce County Airport (LWS)"
+    },
+    {
+      "code": "MAF",
+      "label": "Midland \u2014 Midland International Airport (MAF)"
+    },
+    {
+      "code": "MBS",
+      "label": "Saginaw \u2014 MBS International Airport (MBS)"
+    },
+    {
+      "code": "MCI",
+      "label": "Kansas City \u2014 Kansas City International Airport (MCI)"
+    },
+    {
+      "code": "MCO",
+      "label": "Orlando \u2014 Orlando International Airport (MCO)"
+    },
+    {
+      "code": "MDT",
+      "label": "Harrisburg \u2014 Harrisburg International Airport (MDT)"
+    },
+    {
+      "code": "MDW",
+      "label": "Chicago \u2014 Chicago Midway International Airport (MDW)"
+    },
+    {
+      "code": "MEI",
+      "label": "Meridian \u2014 Key Field (MEI)"
+    },
+    {
+      "code": "MEM",
+      "label": "Memphis \u2014 Memphis International Airport (MEM)"
+    },
+    {
+      "code": "MFE",
+      "label": "Mcallen \u2014 Mc Allen Miller International Airport (MFE)"
+    },
+    {
+      "code": "MFR",
+      "label": "Medford \u2014 Rogue Valley International Medford Airport (MFR)"
+    },
+    {
+      "code": "MGM",
+      "label": "MONTGOMERY \u2014 Montgomery Regional (Dannelly Field) Airport (MGM)"
+    },
+    {
+      "code": "MHK",
+      "label": "Manhattan \u2014 Manhattan Regional Airport (MHK)"
+    },
+    {
+      "code": "MHT",
+      "label": "Manchester NH \u2014 Manchester-Boston Regional Airport (MHT)"
+    },
+    {
+      "code": "MIA",
+      "label": "Miami \u2014 Miami International Airport (MIA)"
+    },
+    {
+      "code": "MKE",
+      "label": "Milwaukee \u2014 General Mitchell International Airport (MKE)"
+    },
+    {
+      "code": "MKG",
+      "label": "Muskegon \u2014 Muskegon County Airport (MKG)"
+    },
+    {
+      "code": "MLB",
+      "label": "Melbourne \u2014 Melbourne International Airport (MLB)"
+    },
+    {
+      "code": "MLI",
+      "label": "Moline \u2014 Quad City International Airport (MLI)"
+    },
+    {
+      "code": "MLU",
+      "label": "Monroe \u2014 Monroe Regional Airport (MLU)"
+    },
+    {
+      "code": "MMH",
+      "label": "Mammoth Lakes \u2014 Mammoth Yosemite Airport (MMH)"
+    },
+    {
+      "code": "MOB",
+      "label": "Mobile \u2014 Mobile Regional Airport (MOB)"
+    },
+    {
+      "code": "MOT",
+      "label": "Minot \u2014 Minot International Airport (MOT)"
+    },
+    {
+      "code": "MQT",
+      "label": "Gwinn \u2014 Sawyer International Airport (MQT)"
+    },
+    {
+      "code": "MRY",
+      "label": "Monterey \u2014 Monterey Peninsula Airport (MRY)"
+    },
+    {
+      "code": "MSN",
+      "label": "Madison \u2014 Dane County Regional Truax Field (MSN)"
+    },
+    {
+      "code": "MSO",
+      "label": "Missoula \u2014 Missoula International Airport (MSO)"
+    },
+    {
+      "code": "MSP",
+      "label": "Minneapolis \u2014 Minneapolis-St Paul International/Wold-Chamberlain Airport (MSP)"
+    },
+    {
+      "code": "MSY",
+      "label": "New Orleans \u2014 Louis Armstrong New Orleans International Airport (MSY)"
+    },
+    {
+      "code": "MTJ",
+      "label": "Montrose CO \u2014 Montrose Regional Airport (MTJ)"
+    },
+    {
+      "code": "MYR",
+      "label": "Myrtle Beach \u2014 Myrtle Beach International Airport (MYR)"
+    },
+    {
+      "code": "OAJ",
+      "label": "Jacksonville NC \u2014 Albert J Ellis Airport (OAJ)"
+    },
+    {
+      "code": "OAK",
+      "label": "Oakland \u2014 Metropolitan Oakland International Airport (OAK)"
+    },
+    {
+      "code": "OGG",
+      "label": "Kahului \u2014 Kahului Airport (OGG)"
+    },
+    {
+      "code": "OKC",
+      "label": "Oklahoma City \u2014 Will Rogers World Airport (OKC)"
+    },
+    {
+      "code": "OMA",
+      "label": "Omaha \u2014 Eppley Airfield (OMA)"
+    },
+    {
+      "code": "OME",
+      "label": "Nome \u2014 Nome Airport (OME)"
+    },
+    {
+      "code": "ONT",
+      "label": "Ontario \u2014 Ontario International Airport (ONT)"
+    },
+    {
+      "code": "ORD",
+      "label": "Chicago \u2014 Chicago O'Hare International Airport (ORD)"
+    },
+    {
+      "code": "ORF",
+      "label": "Norfolk \u2014 Norfolk International Airport (ORF)"
+    },
+    {
+      "code": "ORH",
+      "label": "Worcester \u2014 Worcester Regional Airport (ORH)"
+    },
+    {
+      "code": "OTH",
+      "label": "North Bend \u2014 Southwest Oregon Regional Airport (OTH)"
+    },
+    {
+      "code": "OTZ",
+      "label": "Kotzebue \u2014 Ralph Wien Memorial Airport (OTZ)"
+    },
+    {
+      "code": "PAH",
+      "label": "PADUCAH \u2014 Barkley Regional Airport (PAH)"
+    },
+    {
+      "code": "PBG",
+      "label": "Plattsburgh \u2014 Plattsburgh International Airport (PBG)"
+    },
+    {
+      "code": "PBI",
+      "label": "West Palm Beach \u2014 Palm Beach International Airport (PBI)"
+    },
+    {
+      "code": "PDX",
+      "label": "Portland \u2014 Portland International Airport (PDX)"
+    },
+    {
+      "code": "PHF",
+      "label": "Newport News \u2014 Newport News Williamsburg International Airport (PHF)"
+    },
+    {
+      "code": "PHL",
+      "label": "Philadelphia \u2014 Philadelphia International Airport (PHL)"
+    },
+    {
+      "code": "PHX",
+      "label": "Phoenix \u2014 Phoenix Sky Harbor International Airport (PHX)"
+    },
+    {
+      "code": "PIA",
+      "label": "Peoria \u2014 General Wayne A. Downing Peoria International Airport (PIA)"
+    },
+    {
+      "code": "PIB",
+      "label": "Hattiesburg/Laurel \u2014 Hattiesburg Laurel Regional Airport (PIB)"
+    },
+    {
+      "code": "PIH",
+      "label": "Pocatello \u2014 Pocatello Regional Airport (PIH)"
+    },
+    {
+      "code": "PIT",
+      "label": "Pittsburgh \u2014 Pittsburgh International Airport (PIT)"
+    },
+    {
+      "code": "PLN",
+      "label": "Pellston \u2014 Pellston Regional Airport of Emmet County Airport (PLN)"
+    },
+    {
+      "code": "PNS",
+      "label": "Pensacola \u2014 Pensacola Regional Airport (PNS)"
+    },
+    {
+      "code": "PPG",
+      "label": "Pago Pago, American Samoa \u2014 Pago Pago International Airport (PPG)"
+    },
+    {
+      "code": "PSC",
+      "label": "Pasco \u2014 Tri Cities Airport (PSC)"
+    },
+    {
+      "code": "PSE",
+      "label": "Ponce, Puerto Rico \u2014 Mercedita Airport (PSE)"
+    },
+    {
+      "code": "PSG",
+      "label": "Petersburg \u2014 Petersburg James A Johnson Airport (PSG)"
+    },
+    {
+      "code": "PSP",
+      "label": "Palm Springs \u2014 Palm Springs International Airport (PSP)"
+    },
+    {
+      "code": "PUB",
+      "label": "Pueblo \u2014 Pueblo Memorial Airport (PUB)"
+    },
+    {
+      "code": "PVD",
+      "label": "Providence \u2014 Theodore Francis Green State Airport (PVD)"
+    },
+    {
+      "code": "PWM",
+      "label": "Portland \u2014 Portland International Jetport Airport (PWM)"
+    },
+    {
+      "code": "RAP",
+      "label": "Rapid City \u2014 Rapid City Regional Airport (RAP)"
+    },
+    {
+      "code": "RDD",
+      "label": "Redding \u2014 Redding Municipal Airport (RDD)"
+    },
+    {
+      "code": "RDM",
+      "label": "Redmond-Bend \u2014 Roberts Field (RDM)"
+    },
+    {
+      "code": "RDU",
+      "label": "Raleigh-durham \u2014 Raleigh Durham International Airport (RDU)"
+    },
+    {
+      "code": "RHI",
+      "label": "Rhinelander \u2014 Rhinelander Oneida County Airport (RHI)"
+    },
+    {
+      "code": "RIC",
+      "label": "Richmond \u2014 Richmond International Airport (RIC)"
+    },
+    {
+      "code": "RKS",
+      "label": "Rock Springs \u2014 Southwest Wyoming Regional Airport (RKS)"
+    },
+    {
+      "code": "RNO",
+      "label": "Reno \u2014 Reno Tahoe International Airport (RNO)"
+    },
+    {
+      "code": "ROA",
+      "label": "Roanoke VA \u2014 Roanoke\u2013Blacksburg Regional Airport (ROA)"
+    },
+    {
+      "code": "ROC",
+      "label": "Rochester \u2014 Greater Rochester International Airport (ROC)"
+    },
+    {
+      "code": "ROW",
+      "label": "Roswell \u2014 Roswell International Air Center Airport (ROW)"
+    },
+    {
+      "code": "RST",
+      "label": "Rochester \u2014 Rochester International Airport (RST)"
+    },
+    {
+      "code": "RSW",
+      "label": "Fort Myers \u2014 Southwest Florida International Airport (RSW)"
+    },
+    {
+      "code": "SAF",
+      "label": "Santa Fe \u2014 Santa Fe Municipal Airport (SAF)"
+    },
+    {
+      "code": "SAN",
+      "label": "San Diego \u2014 San Diego International Airport (SAN)"
+    },
+    {
+      "code": "SAT",
+      "label": "San Antonio \u2014 San Antonio International Airport (SAT)"
+    },
+    {
+      "code": "SAV",
+      "label": "Savannah \u2014 Savannah Hilton Head International Airport (SAV)"
+    },
+    {
+      "code": "SBA",
+      "label": "Santa Barbara \u2014 Santa Barbara Municipal Airport (SBA)"
+    },
+    {
+      "code": "SBN",
+      "label": "South Bend \u2014 South Bend Regional Airport (SBN)"
+    },
+    {
+      "code": "SBP",
+      "label": "San Luis Obispo \u2014 San Luis County Regional Airport (SBP)"
+    },
+    {
+      "code": "SCC",
+      "label": "Deadhorse \u2014 Deadhorse Airport (SCC)"
+    },
+    {
+      "code": "SCE",
+      "label": "State College Pennsylvania \u2014 University Park Airport (SCE)"
+    },
+    {
+      "code": "SDF",
+      "label": "Louisville \u2014 Louisville International Standiford Field (SDF)"
+    },
+    {
+      "code": "SEA",
+      "label": "Seattle \u2014 Seattle Tacoma International Airport (SEA)"
+    },
+    {
+      "code": "SFO",
+      "label": "San Francisco \u2014 San Francisco International Airport (SFO)"
+    },
+    {
+      "code": "SGF",
+      "label": "Springfield \u2014 Springfield Branson National Airport (SGF)"
+    },
+    {
+      "code": "SGU",
+      "label": "Saint George \u2014 St George Municipal Airport (SGU)"
+    },
+    {
+      "code": "SHV",
+      "label": "Shreveport \u2014 Shreveport Regional Airport (SHV)"
+    },
+    {
+      "code": "SIT",
+      "label": "Sitka \u2014 Sitka Rocky Gutierrez Airport (SIT)"
+    },
+    {
+      "code": "SJC",
+      "label": "San Jose \u2014 Norman Y. Mineta San Jose International Airport (SJC)"
+    },
+    {
+      "code": "SJT",
+      "label": "San Angelo \u2014 San Angelo Regional Mathis Field (SJT)"
+    },
+    {
+      "code": "SJU",
+      "label": "San Juan, Puerto Rico \u2014 Luis Munoz Marin International Airport (SJU)"
+    },
+    {
+      "code": "SLC",
+      "label": "Salt Lake City \u2014 Salt Lake City International Airport (SLC)"
+    },
+    {
+      "code": "SMF",
+      "label": "Sacramento \u2014 Sacramento International Airport (SMF)"
+    },
+    {
+      "code": "SMX",
+      "label": "Santa Maria \u2014 Santa Maria Pub/Capt G Allan Hancock Field (SMX)"
+    },
+    {
+      "code": "SNA",
+      "label": "Santa Ana \u2014 John Wayne Airport-Orange County Airport (SNA)"
+    },
+    {
+      "code": "SPI",
+      "label": "Springfield \u2014 Abraham Lincoln Capital Airport (SPI)"
+    },
+    {
+      "code": "SPS",
+      "label": "Wichita Falls \u2014 Sheppard Air Force Base-Wichita Falls Municipal Airport (SPS)"
+    },
+    {
+      "code": "SRQ",
+      "label": "Sarasota \u2014 Sarasota Bradenton International Airport (SRQ)"
+    },
+    {
+      "code": "STC",
+      "label": "Saint Cloud \u2014 St Cloud Regional Airport (STC)"
+    },
+    {
+      "code": "STL",
+      "label": "St. Louis \u2014 St Louis Lambert International Airport (STL)"
+    },
+    {
+      "code": "STT",
+      "label": "St. Thomas, Virgin Islands \u2014 Cyril E. King Airport (STT)"
+    },
+    {
+      "code": "STX",
+      "label": "St. Croix Island, Virgin Islands \u2014 Henry E Rohlsen Airport (STX)"
+    },
+    {
+      "code": "SUN",
+      "label": "Hailey \u2014 Friedman Memorial Airport (SUN)"
+    },
+    {
+      "code": "SUX",
+      "label": "Sioux City \u2014 Sioux Gateway Col. Bud Day Field (SUX)"
+    },
+    {
+      "code": "SWF",
+      "label": "Newburgh \u2014 Stewart International Airport (SWF)"
+    },
+    {
+      "code": "SYR",
+      "label": "Syracuse \u2014 Syracuse Hancock International Airport (SYR)"
+    },
+    {
+      "code": "TLH",
+      "label": "Tallahassee \u2014 Tallahassee Regional Airport (TLH)"
+    },
+    {
+      "code": "TOL",
+      "label": "Toledo \u2014 Toledo Express Airport (TOL)"
+    },
+    {
+      "code": "TPA",
+      "label": "Tampa \u2014 Tampa International Airport (TPA)"
+    },
+    {
+      "code": "TRI",
+      "label": "BRISTOL \u2014 Tri-Cities Regional TN/VA Airport (TRI)"
+    },
+    {
+      "code": "TTN",
+      "label": "Trenton \u2014 Trenton Mercer Airport (TTN)"
+    },
+    {
+      "code": "TUL",
+      "label": "Tulsa \u2014 Tulsa International Airport (TUL)"
+    },
+    {
+      "code": "TUS",
+      "label": "Tucson \u2014 Tucson International Airport (TUS)"
+    },
+    {
+      "code": "TVC",
+      "label": "Traverse City \u2014 Cherry Capital Airport (TVC)"
+    },
+    {
+      "code": "TWF",
+      "label": "Twin Falls \u2014 Joslin Field Magic Valley Regional Airport (TWF)"
+    },
+    {
+      "code": "TXK",
+      "label": "Texarkana \u2014 Texarkana Regional Webb Field (TXK)"
+    },
+    {
+      "code": "TYR",
+      "label": "Tyler \u2014 Tyler Pounds Regional Airport (TYR)"
+    },
+    {
+      "code": "TYS",
+      "label": "Knoxville \u2014 McGhee Tyson Airport (TYS)"
+    },
+    {
+      "code": "UST",
+      "label": "St. Augustine Airport \u2014 Northeast Florida Regional Airport (UST)"
+    },
+    {
+      "code": "VEL",
+      "label": "Vernal \u2014 Vernal Regional Airport (VEL)"
+    },
+    {
+      "code": "VLD",
+      "label": "Valdosta \u2014 Valdosta Regional Airport (VLD)"
+    },
+    {
+      "code": "VPS",
+      "label": "Valparaiso \u2014 Destin-Ft Walton Beach Airport (VPS)"
+    },
+    {
+      "code": "WRG",
+      "label": "Wrangell \u2014 Wrangell Airport (WRG)"
+    },
+    {
+      "code": "XNA",
+      "label": "Bentonville \u2014 Northwest Arkansas Regional Airport (XNA)"
+    },
+    {
+      "code": "YAK",
+      "label": "Yakutat \u2014 Yakutat Airport (YAK)"
+    },
+    {
+      "code": "YUM",
+      "label": "Yuma \u2014 Yuma MCAS/Yuma International Airport (YUM)"
+    }
+  ]
+}

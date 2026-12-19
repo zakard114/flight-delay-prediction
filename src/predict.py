@@ -15,6 +15,7 @@ import pandas as pd
 import uvicorn
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,7 +24,9 @@ PORT = int(os.environ.get("PORT", "9696"))
 
 app = FastAPI(title="flight delay risk")
 pipeline = joblib.load(MODEL_PATH)
-PAGE = ROOT / "static" / "index.html"
+STATIC_DIR = ROOT / "static"
+PAGE = STATIC_DIR / "index.html"
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
 class FlightRequest(BaseModel):
