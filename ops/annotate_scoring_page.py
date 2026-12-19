@@ -1,4 +1,4 @@
-"""라이브 점수 화면 캡처에 번호 표시를 붙인다."""
+"""Draw numbered callouts on the scoring-panel capture."""
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ def load_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
 def marker_half(draw: ImageDraw.ImageDraw, label: str, font: ImageFont.ImageFont) -> int:
     box = draw.textbbox((0, 0), label, font=font)
     tw, th = box[2] - box[0], box[3] - box[1]
-    return max(11, (max(tw, th) + 8) // 2)
+    return max(12, (max(tw, th) + 10) // 2)
 
 
 def draw_marker(draw: ImageDraw.ImageDraw, cx: int, cy: int, label: str, font: ImageFont.ImageFont) -> None:
@@ -50,7 +50,7 @@ def main() -> None:
     data = json.loads(COORDS.read_text(encoding="utf-8"))
     overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
-    font = load_font(max(14, int(min(width, height) * 0.018)))
+    font = load_font(18)
     for marker in data["markers"]:
         cx = int(float(marker["x"]) * width)
         cy = int(float(marker["y"]) * height)

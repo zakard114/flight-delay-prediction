@@ -158,17 +158,18 @@ python src/score_report.py
 
 ## Architecture
 
-![Live path — Browser → FastAPI → delay_pipeline.joblib](docs/images/architecture/live-path.png)
+![Live scoring path — browser, FastAPI, saved pipeline](docs/images/architecture/live-path.png)
 
-**Live path (diagram):** User → Fly FastAPI → `static/index.html` scoring page → `GET /health` and `POST /predict` → read `models/delay_pipeline.joblib` baked into the image. Training does not run on Fly.
+**Live path (diagram):** User → Fly FastAPI → scoring page → `GET /health` and `POST /predict` → read `models/delay_pipeline.joblib` baked into the image. Training does not run on Fly.
 
 **Request path (short):** enter the scheduled flight → **Score this flight** → `POST /predict` → `delay_probability` and `delayed` → the page draws the probability and the bar. The amber **High delay risk** line appears only when the probability is at least 0.5.
 
 Technical graph (compact — left-to-right):
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': {'primaryColor':'#13293D','primaryTextColor':'#F4F7FA','primaryBorderColor':'#4BA3C7','lineColor':'#4BA3C7','secondaryColor':'#0B1F33','tertiaryColor':'#0B1F33','background':'#0B1F33','mainBkg':'#13293D','nodeBorder':'#4BA3C7','clusterBkg':'#0B1F33','titleColor':'#F4F7FA','edgeLabelBackground':'#0B1F33','fontFamily':'Inter, sans-serif'}}}%%
 flowchart LR
-  U["User"] --> B["Browser static/"]
+  U["User"] --> B["Browser scoring page"]
   B --> P["FastAPI :9696"]
   P --> H["GET /health"]
   P --> A["POST /predict"]
@@ -208,20 +209,20 @@ render.yaml
 
 ### Scoring page (numbered callouts)
 
-Live page on Fly, 19 December 2026. Sample flight DL ATL → SLC, day 4, departure 0800, arrival 1030, 1590 miles. Score **0.062**.
-https://flight-delay-prediction.fly.dev/
+Scoring panel, 19 December 2026. Sample flight DL ATL → SLC, day 4, departure 0800, arrival 1030, 1590 miles. The panel shows **6.2%**.
+The deployed Fly page remains https://flight-delay-prediction.fly.dev/ and returns the same sample as `0.062`.
 
 ![Scoring page — numbered callouts](docs/images/scoring-page-callouts.png)
 
-> Capture of the live Fly page after **Score this flight**. The amber **High delay risk** line is not in this frame, because 0.062 is under 0.5.
+> Capture of the scoring panel after **Score this flight**. The amber **High delay risk** line is not in this frame, because 6.2% is under 0.5.
 
 | # | UI element | What it does |
 |---|------------|--------------|
 | 1 | Title and pre-departure note | Names the product and says the score uses only what is known before departure |
-| 2 | Service status | `GET /health`. This capture shows **Service is up.** |
-| 3 | Flight inputs | Airline, day of week, origin, destination, scheduled departure, scheduled arrival, distance |
+| 2 | Service status | `GET /health`. This capture shows **Scoring service operational.** |
+| 3 | Flight details | Airline, origin, destination, day of week, scheduled departure, scheduled arrival, distance |
 | 4 | Score this flight | Sends those fields to `POST /predict` |
-| 5 | Delay probability | `delay_probability` from the API. This example is **0.062** |
+| 5 | Delay probability | The API probability, shown here as **6.2%** |
 | 6 | Probability bar | The same probability drawn as a bar. Sky blue while the score stays under 0.5 |
 
 Markers **1–6** match [`docs/images/marker_coords.json`](docs/images/marker_coords.json). Plain capture: [`docs/images/scoring-page-plain.png`](docs/images/scoring-page-plain.png).
