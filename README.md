@@ -209,8 +209,7 @@ render.yaml
 
 ### Scoring page (numbered callouts)
 
-Scoring panel, 19 December 2026. Sample flight DL ATL → SLC, day 4, departure 0800, arrival 1030, 1590 miles. The panel shows **6.2%**.
-The deployed Fly page remains https://flight-delay-prediction.fly.dev/ and returns the same sample as `0.062`.
+Scoring panel, 19 December 2026. Sample flight DL ATL → SLC, day 4, departure 0800, arrival 1030, 1590 miles. `POST /predict` returned `{"delay_probability":0.062,"delayed":0}`, and the panel drew **6.2%**. The live Fly page returns the same `0.062` for that sample.
 
 ![Scoring page — numbered callouts](docs/images/scoring-page-callouts.png)
 

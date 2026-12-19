@@ -1,195 +1,257 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Flight delay risk</title>
-  <style>
-    :root {
-      --navy: #0B1F33;
-      --sky: #4BA3C7;
-      --silver: #C8D0D8;
-      --silver-dim: #A8B4C0;
-      --cloud: #F4F7FA;
-      --amber: #E8A317;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Segoe UI", sans-serif;
-      background: var(--cloud);
-      color: var(--navy);
-    }
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background: var(--navy);
-      color: var(--cloud);
-      padding: 48px 24px 40px;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: -80px;
-      right: 8%;
-      width: 280px;
-      height: 280px;
-      background: radial-gradient(circle, rgba(75, 163, 199, 0.45), transparent 68%);
-      pointer-events: none;
-    }
-    .wrap { position: relative; max-width: 720px; margin: 0 auto; }
-    h1 { margin: 0 0 8px; font-weight: 600; letter-spacing: 0.02em; }
-    .hero p { margin: 0; max-width: 38rem; color: var(--silver); line-height: 1.5; }
-    .status { margin-top: 16px; color: var(--silver-dim); font-size: 0.85rem; }
-    main { max-width: 720px; margin: 0 auto; padding: 28px 24px 48px; }
-    form, .result {
-      background: var(--cloud);
-      border: 1px solid var(--silver);
-      padding: 20px;
-    }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
-    label { display: block; color: var(--silver-dim); font-size: 0.8rem; margin-bottom: 6px; }
-    input, select {
-      width: 100%;
-      background: #fff;
-      color: var(--navy);
-      border: 1px solid var(--silver);
-      padding: 10px 12px;
-      font: inherit;
-    }
-    button {
-      margin-top: 16px;
-      background: var(--sky);
-      color: var(--navy);
-      border: 0;
-      padding: 12px 18px;
-      font: inherit;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .result { margin-top: 16px; }
-    .prob { margin: 0; font-size: 2rem; color: var(--sky); }
-    .track { margin-top: 12px; height: 8px; background: var(--silver); }
-    .fill { height: 8px; width: 0; background: var(--sky); }
-    .high { margin: 14px 0 0; color: var(--amber); font-weight: 600; }
-    .miss { margin: 14px 0 0; min-height: 1.2em; color: var(--silver-dim); }
-    @media (max-width: 640px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <header class="hero">
-    <div class="wrap">
-      <h1>Flight delay risk</h1>
-      <p>Score whether this flight arrives more than 15 minutes late. The score uses only what is known before departure.</p>
-      <p class="status" id="status">Checking the service.</p>
-    </div>
-  </header>
-  <main>
-    <form id="flight">
-      <div class="grid">
-        <div>
-          <label for="AIRLINE">Airline</label>
-          <select id="AIRLINE" name="AIRLINE">
-            <option>AA</option>
-            <option>AS</option>
-            <option>B6</option>
-            <option selected>DL</option>
-            <option>EV</option>
-            <option>F9</option>
-            <option>HA</option>
-            <option>MQ</option>
-            <option>NK</option>
-            <option>OO</option>
-            <option>UA</option>
-            <option>US</option>
-            <option>VX</option>
-            <option>WN</option>
-          </select>
-        </div>
-        <div>
-          <label for="DAY_OF_WEEK">Day of week (1–7)</label>
-          <select id="DAY_OF_WEEK" name="DAY_OF_WEEK">
-            <option>1</option><option>2</option><option>3</option>
-            <option selected>4</option><option>5</option><option>6</option><option>7</option>
-          </select>
-        </div>
-        <div>
-          <label for="ORIGIN_AIRPORT">Origin</label>
-          <input id="ORIGIN_AIRPORT" name="ORIGIN_AIRPORT" value="ATL" required>
-        </div>
-        <div>
-          <label for="DESTINATION_AIRPORT">Destination</label>
-          <input id="DESTINATION_AIRPORT" name="DESTINATION_AIRPORT" value="SLC" required>
-        </div>
-        <div>
-          <label for="SCHEDULED_DEPARTURE">Scheduled departure (HHMM)</label>
-          <input id="SCHEDULED_DEPARTURE" name="SCHEDULED_DEPARTURE" type="number" min="0" max="2400" value="800" required>
-        </div>
-        <div>
-          <label for="SCHEDULED_ARRIVAL">Scheduled arrival (HHMM)</label>
-          <input id="SCHEDULED_ARRIVAL" name="SCHEDULED_ARRIVAL" type="number" min="0" max="2400" value="1030" required>
-        </div>
-        <div>
-          <label for="DISTANCE">Distance (miles)</label>
-          <input id="DISTANCE" name="DISTANCE" type="number" min="1" step="1" value="1590" required>
-        </div>
-      </div>
-      <button type="submit">Score this flight</button>
-    </form>
-    <section class="result" id="result" hidden>
-      <p class="prob" id="prob"></p>
-      <div class="track"><div class="fill" id="fill"></div></div>
-      <p class="high" id="high" hidden>High delay risk</p>
-      <p class="miss" id="miss"></p>
-    </section>
-  </main>
-  <script>
-    const status = document.getElementById("status");
-    const form = document.getElementById("flight");
-    const result = document.getElementById("result");
-    const prob = document.getElementById("prob");
-    const fill = document.getElementById("fill");
-    const high = document.getElementById("high");
-    const miss = document.getElementById("miss");
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight delay risk</title>
+<meta name="description" content="A focused flight operations desk for assessing flight delay probability.">
+<meta property="og:title" content="Flight delay risk">
+<meta property="og:description" content="One flight. A clearer signal. Assess flight delay probability.">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTAiIGZpbGw9IiMwQjFGMzMiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5IDkpIHNjYWxlKDEuMjUpIiBmaWxsPSJub25lIiBzdHJva2U9IiM0QkEzQzciIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNy44IDguMiAyMCA2YTIgMiAwIDAgMC0yLTJsLTIuMiAyLjItMy4zLS45TDkgMiA3IDRsMi43IDUuMy0zLjUgMy41LTIuMy0uOEwyIDE0bDQgNCAyLTEuOS0uOC0yLjMgMy41LTMuNUwxNiAxM2wyLTItMy4zLTMuNXoiLz48L2c+PC9zdmc+Cg==">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
+<style>:root {
+  --background: oklch(0.2348 0.0476 249.5);
+  --foreground: oklch(0.9739 0.0054 247.9);
+  --card: oklch(0.9739 0.0054 247.9);
+  --card-foreground: var(--background);
+  --primary: oklch(0.6772 0.0938 229.8);
+  --primary-foreground: var(--background);
+  --muted: oklch(0.923 0.011 248);
+  --muted-foreground: oklch(0.7602 0.022 248);
+  --border: oklch(0.854 0.014 248);
+  --warning: oklch(0.758 0.155 77.4);
+  --navy: #0B1F33;
+  --sky: #4BA3C7;
+  --silver: #C8D0D8;
+  --silver-secondary: #A8B4C0;
+  --cloud: #F4F7FA;
+  --amber: #E8A317;
+  --text-on-card: var(--navy);
+  --card-secondary: color-mix(in srgb, var(--navy) 64%, var(--silver-secondary));
+  --hero-glow: radial-gradient(ellipse at 73% 43%, color-mix(in srgb, var(--sky) 15%, transparent), transparent 61%);
+  --instrument-light: radial-gradient(circle, color-mix(in srgb, var(--cloud) 12%, transparent) 0%, color-mix(in srgb, var(--sky) 24%, transparent) 18%, color-mix(in srgb, var(--sky) 9%, transparent) 42%, transparent 70%);
+  --plane-glow: color-mix(in srgb, var(--cloud) 45%, transparent);
+  --plane-halo: color-mix(in srgb, var(--sky) 30%, transparent);
+  --rule: color-mix(in srgb, var(--silver) 17%, transparent);
+  --font-sans: 'Inter', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--navy); color: var(--cloud); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; }
+button, a, input, select { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--sky); outline-offset: 5px; }
+.desk-page { min-height: 100vh; }
+.topbar { height: 88px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; padding: 0 5%; }
+.brand { display: inline-flex; align-items: center; gap: 13px; font-size: 17px; font-weight: 700; letter-spacing: .3px; }
+.brand-symbol { width: 34px; height: 34px; border: 1px solid var(--sky); border-radius: 7px; display: grid; place-items: center; color: var(--sky); }
+.brand-light { color: var(--silver-secondary); font-weight: 400; margin-left: 6px; }
+.topbar-right { display: flex; gap: 22px; align-items: center; }
+.topbar-label { font: 10px var(--font-mono); letter-spacing: 1.7px; color: var(--silver-secondary); }
+.topbar-divider { height: 16px; width: 1px; background: var(--rule); }
+.workspace-label { display: flex; gap: 9px; align-items: center; font-size: 11px; color: var(--silver); }
+.tiny-dot { width: 5px; height: 5px; background: var(--sky); border-radius: 50%; display: inline-block; }
+.desk-main { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+.hero { position: relative; min-height: 352px; padding: 49px 0 38px; background: var(--hero-glow); overflow: hidden; }
+.eyebrow { display: flex; align-items: center; gap: 11px; color: var(--silver-secondary); font: 10px var(--font-mono); letter-spacing: 2px; }
+.eyebrow-line { height: 1px; width: 22px; background: var(--sky); }
+h1 { margin: 22px 0 17px; font-size: 51px; line-height: 1.12; letter-spacing: -2.1px; font-weight: 500; }
+h1 span { color: var(--sky); }
+.hero-description { margin: 0; color: var(--silver-secondary); font-size: 13px; line-height: 1.8; }
+.service-status { display: flex; align-items: center; gap: 8px; font: 9px var(--font-mono); color: var(--silver-secondary); margin-top: 23px; }
+.status-dot { width: 5px; height: 5px; border: 1px solid var(--silver-secondary); border-radius: 50%; }
+.status-dot.connected { border-color: var(--sky); background: var(--sky); }
+.status-separator { color: var(--silver-secondary); opacity: .45; margin: 0 5px; }
+.hero-instrument { position: absolute; width: 290px; height: 290px; top: 28px; right: 100px; color: var(--sky); }
+.hero-instrument::before { content: ''; position: absolute; inset: 22px; background: var(--instrument-light); pointer-events: none; }
+.instrument-orbit { border: 1px solid color-mix(in srgb, var(--sky) 30%, transparent); border-radius: 50%; position: absolute; }
+.orbit-one { inset: 13px; }.orbit-two { inset: 49px; }.orbit-three { inset: 86px; }
+.instrument-axis { position: absolute; background: color-mix(in srgb, var(--sky) 20%, transparent); }
+.axis-h { width: 290px; height: 1px; top: 145px; }.axis-v { height: 290px; width: 1px; left: 145px; }
+.instrument-plane { position: absolute; left: 114px; top: 114px; transform: rotate(-30deg); color: var(--sky); opacity: .95; filter: drop-shadow(0 0 3px var(--plane-glow)) drop-shadow(0 0 12px var(--plane-halo)); }
+.instrument-caption { position: absolute; top: 311px; width: 100%; text-align: center; font: 8px var(--font-mono); letter-spacing: 1.7px; color: var(--silver-secondary); opacity: .45; }
+.section-heading { padding: 22px 0 16px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; font: 9px var(--font-mono); letter-spacing: 1.5px; color: var(--silver-secondary); }
+.section-heading > span:first-child { display: flex; align-items: center; gap: 9px; }
+.section-slash { margin: 0 8px; opacity: .5; }
+.workspace { display: grid; grid-template-columns: 1.05fr 1fr; gap: 22px; align-items: stretch; }
+.desk-card { background: var(--cloud); color: var(--navy); border: 1px solid var(--silver); border-radius: 9px; overflow: hidden; }
+.card-heading { display: flex; align-items: center; justify-content: space-between; padding: 27px 28px 24px; border-bottom: 1px solid var(--silver); }
+.card-title-wrap { display: flex; gap: 13px; align-items: center; }
+.card-icon { border: 1px solid var(--silver); border-radius: 6px; width: 38px; height: 38px; display: grid; place-items: center; flex-shrink: 0; }
+h2 { font-size: 17px; font-weight: 600; letter-spacing: -.45px; margin: 0 0 5px; }
+.card-heading p { margin: 0; font-size: 11px; color: var(--card-secondary); }
+.step-label { font: 11px var(--font-mono); color: var(--card-secondary); }
+.form-fields { padding: 24px 28px 0; display: flex; flex-direction: column; gap: 21px; }
+.field { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.field label { font-size: 11px; font-weight: 500; margin-bottom: 9px; display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+.field label span { font: 8px var(--font-mono); letter-spacing: .7px; color: var(--card-secondary); }
+.field input, .field select { color: var(--navy); background: transparent; border: 1px solid var(--silver); border-radius: 5px; height: 43px; padding: 0 13px; width: 100%; font: 14px var(--font-mono); outline: none; transition: border-color .15s; }
+.field input:focus, .field select:focus { border-color: var(--sky); outline: 2px solid color-mix(in srgb, var(--sky) 23%, transparent); outline-offset: 1px; }
+.field input[name=airline], .field input[name=origin], .field input[name=destination] { text-transform: uppercase; letter-spacing: 1px; }
+.field small { font-size: 10px; margin-top: 7px; color: var(--card-secondary); }
+.field-row { display: flex; gap: 18px; align-items: flex-start; }
+.route-fields { gap: 14px; }.route-arrow { margin-top: 37px; color: var(--card-secondary); flex-shrink: 0; }
+.select-wrap, .input-unit { position: relative; }.select-wrap select { appearance: none; font-family: var(--font-sans); font-size: 12px; padding-right: 35px; }.select-wrap svg { position: absolute; right: 13px; top: 14px; pointer-events: none; color: var(--card-secondary); }
+.input-unit input { padding-right: 65px; }.input-unit > span { position: absolute; right: 13px; top: 16px; pointer-events: none; font: 9px var(--font-mono); color: var(--card-secondary); }
+.form-actions { display: flex; gap: 10px; margin: 28px 28px 0; }.score-button { display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--sky); border: 1px solid var(--sky); border-radius: 5px; color: var(--navy); height: 46px; flex: 1; font-size: 12px; font-weight: 600; transition: background .15s; }.score-button > svg:last-child:not(.spin) { margin-left: auto; }.score-button { padding: 0 17px; }.score-button:hover { background: color-mix(in srgb, var(--sky) 87%, var(--cloud)); }.score-button:disabled, .reset-button:disabled { cursor: wait; opacity: .6; }
+.reset-button { width: 46px; border: 1px solid var(--silver); border-radius: 5px; color: var(--card-secondary); background: transparent; display: grid; place-items: center; }.reset-button:hover { border-color: var(--sky); color: var(--navy); }
+.form-note { display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--card-secondary); font-size: 9px; margin: 16px 20px 25px; }
+.result-card { display: flex; flex-direction: column; }.result-content { padding: 43px 38px 28px; flex: 1; }.result-kicker { font: 9px var(--font-mono); letter-spacing: 1.6px; color: var(--card-secondary); }
+.probability { display: flex; align-items: baseline; gap: 7px; font: 100px var(--font-mono); font-weight: 400; line-height: 1.2; letter-spacing: -6px; margin: 12px 0 20px; }.percent-sign { font-size: 35px; letter-spacing: -1px; color: var(--card-secondary); }.empty-score { color: var(--silver-secondary); }
+.score-track { height: 7px; border-radius: 2px; background: var(--silver); overflow: hidden; }.score-fill { height: 100%; background: var(--sky); transition: width .6s ease; }.scale-labels { display: flex; justify-content: space-between; font: 9px var(--font-mono); color: var(--card-secondary); margin-top: 10px; }
+.result-message { min-height: 55px; margin-top: 24px; }.awaiting { display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--card-secondary); margin: 0; }.small-ring { height: 7px; width: 7px; border: 1px solid var(--silver-secondary); border-radius: 50%; }.high-risk { color: var(--amber); font-size: 13px; font-weight: 600; margin: 0; }.error-message { font-size: 12px; line-height: 1.7; color: var(--navy); margin: 0; }
+.empty-explanation { border-top: 1px solid var(--silver); padding-top: 28px; margin-top: 8px; }.empty-explanation p { font-size: 22px; font-weight: 500; letter-spacing: -.6px; line-height: 1.45; margin: 0 0 16px; }.empty-explanation > span { font-size: 11px; color: var(--card-secondary); line-height: 1.8; }.empty-explanation strong { font-weight: 500; color: var(--navy); }
+.scored-flight { display: flex; align-items: center; gap: 17px; border-top: 1px solid var(--silver); padding-top: 26px; margin-top: 8px; font: 19px var(--font-mono); }.scored-airline { font-size: 11px; border: 1px solid var(--silver); padding: 7px; border-radius: 4px; }.scored-check { margin-left: auto; color: var(--sky); }
+.result-footer { display: flex; align-items: center; justify-content: space-between; margin: 0 28px; padding: 21px 0; border-top: 1px solid var(--silver); color: var(--card-secondary); font: 8px var(--font-mono); letter-spacing: 1px; }.result-footer button { display: grid; place-items: center; padding: 3px; border: 0; color: var(--card-secondary); background: none; }.score-help { margin: 0 28px 20px; font-size: 11px; color: var(--card-secondary); line-height: 1.7; }
+.page-footer { display: flex; align-items: center; justify-content: space-between; padding: 25px 0 36px; font: 8px var(--font-mono); letter-spacing: 1px; color: var(--silver-secondary); }.footer-slash { margin: 0 10px; opacity: .5; }.page-footer > span:last-child { display: flex; align-items: center; gap: 10px; font-family: var(--font-sans); font-size: 10px; letter-spacing: 0; }
+.spin { animation: spin 1s linear infinite; }@keyframes spin { to { transform: rotate(360deg); } }
+@media (min-width: 1450px) { .desk-main { max-width: 1260px; }.hero { min-height: 386px; padding-top: 60px; }.hero-instrument { right: 115px; top: 45px; } }
+@media (max-width: 800px) { .topbar { padding: 0 24px; height: 72px; }.topbar-label,.topbar-divider { display: none; }.desk-main { padding: 0 24px; }.hero-instrument { right: -70px; opacity: .2; }.hero { min-height: 340px; }.workspace { gap: 16px; }.card-heading { padding: 22px 20px; }.form-fields { padding: 23px 20px 0; }.form-actions { margin-left: 20px; margin-right: 20px; }.result-content { padding: 38px 25px 25px; }.probability { font-size: 78px; }.card-heading p { font-size: 10px; }.field-row { gap: 10px; }.route-arrow { display: none; }.field label { font-size: 10px; } }
+@media (max-width: 620px) { .topbar { padding: 0 20px; }.brand { font-size: 14px; letter-spacing: 1.5px; }.workspace-label { font-size: 9px; }.desk-main { padding: 0 20px; }.hero { padding-top: 40px; min-height: 336px; }h1 { font-size: 44px; }.hero-instrument { right: -145px; }.workspace { grid-template-columns: 1fr; }.section-heading { font-size: 8px; letter-spacing: .8px; }.card-heading { padding: 23px; }.form-fields { padding: 23px 23px 0; }.field label { font-size: 11px; }.form-actions { margin-left: 23px; margin-right: 23px; }.result-content { min-height: 430px; padding: 35px 28px; }.probability { font-size: 90px; }.page-footer { gap: 20px; align-items: flex-start; line-height: 1.8; }.page-footer > span:last-child { max-width: 115px; text-align: right; }.hero-description { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-    fetch("/health")
-      .then((response) => response.json())
-      .then((body) => { status.textContent = body.status === "ok" ? "Service is up." : "Service did not answer ok."; })
-      .catch(() => { status.textContent = "Service did not answer."; });
+/* Night surfaces only: preserve the original page, instruments and geometry. */
+.desk-card {
+  --card-surface: #132B40;
+  --card-ink: #DCE6EE;
+  --card-secondary: #A8B4C0;
+  --silver: #344B60;
+  background: var(--card-surface);
+  color: var(--card-ink);
+}
+.desk-card .field input, .desk-card .field select {
+  color: var(--card-ink);
+  background: #0E2336;
+  color-scheme: dark;
+}
+.desk-card .empty-explanation strong,
+.desk-card .error-message,
+.desk-card .reset-button:hover { color: var(--card-ink); }
 
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      miss.textContent = "";
-      high.hidden = true;
-      const payload = {
-        AIRLINE: form.AIRLINE.value,
-        ORIGIN_AIRPORT: form.ORIGIN_AIRPORT.value.trim().toUpperCase(),
-        DESTINATION_AIRPORT: form.DESTINATION_AIRPORT.value.trim().toUpperCase(),
-        DAY_OF_WEEK: Number(form.DAY_OF_WEEK.value),
-        SCHEDULED_DEPARTURE: Number(form.SCHEDULED_DEPARTURE.value),
-        SCHEDULED_ARRIVAL: Number(form.SCHEDULED_ARRIVAL.value),
-        DISTANCE: Number(form.DISTANCE.value)
-      };
-      const response = await fetch("/predict", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      result.hidden = false;
-      if (!response.ok) {
-        prob.textContent = "";
-        fill.style.width = "0";
-        miss.textContent = "The service rejected this flight.";
-        return;
-      }
-      const body = await response.json();
-      const probability = Number(body.delay_probability);
-      prob.textContent = probability.toFixed(3);
-      fill.style.width = Math.max(0, Math.min(100, probability * 100)) + "%";
-      high.hidden = Number(body.delayed) !== 1;
+/* Decorative radar returns only; these are not real flight positions. */
+.hero-instrument::before { opacity: .5; }
+.radar-return { position: absolute; border-radius: 50%; background: var(--sky); z-index: 1; }
+.radar-return::before { content: ""; position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.return-1 { width: 8px; height: 8px; left: 168px; top: 110px; background: color-mix(in srgb, var(--cloud) 65%, var(--sky)); box-shadow: 0 0 7px color-mix(in srgb, var(--cloud) 46%, transparent); }
+.return-1::before { width: 22px; height: 22px; background: radial-gradient(circle, color-mix(in srgb, var(--cloud) 40%, transparent) 0%, color-mix(in srgb, var(--sky) 22%, transparent) 40%, transparent 72%); }
+.return-2 { width: 5px; height: 5px; left: 102px; top: 176px; background: color-mix(in srgb, var(--sky) 82%, transparent); box-shadow: 0 0 6px color-mix(in srgb, var(--sky) 42%, transparent); }
+.return-2::before { width: 15px; height: 15px; background: radial-gradient(circle, color-mix(in srgb, var(--sky) 32%, transparent) 0%, transparent 72%); }
+.return-3 { width: 4px; height: 4px; left: 211px; top: 183px; background: color-mix(in srgb, var(--sky) 64%, transparent); box-shadow: 0 0 5px color-mix(in srgb, var(--sky) 34%, transparent); }
+.return-3::before { width: 13px; height: 13px; background: radial-gradient(circle, color-mix(in srgb, var(--sky) 26%, transparent) 0%, transparent 72%); }
+.return-4 { width: 3px; height: 3px; left: 87px; top: 81px; background: color-mix(in srgb, var(--sky) 50%, transparent); box-shadow: 0 0 5px color-mix(in srgb, var(--sky) 28%, transparent); }
+.return-4::before { width: 11px; height: 11px; background: radial-gradient(circle, color-mix(in srgb, var(--sky) 22%, transparent) 0%, transparent 72%); }
+</style></head><body><div class="desk-page"><header class="topbar"><a class="brand" href="/" aria-label="Flight delay risk home"><span class="brand-symbol"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plane" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg></span><span>Flight <span class="brand-light">delay risk</span></span></a><div class="topbar-right"><span class="topbar-label">FLIGHT OPERATIONS</span><span class="topbar-divider"></span><span class="workspace-label"><span class="tiny-dot"></span> Risk assessment</span></div></header><main class="desk-main"><section class="hero" aria-labelledby="page-title"><div class="eyebrow"><span class="eyebrow-line"></span> FLIGHT DELAY INTELLIGENCE</div><h1 id="page-title">One flight.<br>A clearer <span>signal.</span></h1><p class="hero-description">Assess the delay risk before departure.<br>Flight details in. A probability you can work with.</p><div class="service-status" role="status"><span class="status-dot connected"></span>Scoring service operational<span class="status-separator">/</span><span>GET /health</span></div><div class="hero-instrument" aria-hidden="true"><div class="instrument-orbit orbit-one"></div><div class="instrument-orbit orbit-two"></div><div class="instrument-orbit orbit-three"></div><div class="instrument-axis axis-h"></div><div class="instrument-axis axis-v"></div><span class="radar-return return-1"></span><span class="radar-return return-2"></span><span class="radar-return return-3"></span><span class="radar-return return-4"></span><span class="instrument-caption">PRE-DEPARTURE ASSESSMENT</span></div></section><div class="section-heading"><span><span class="tiny-dot"></span> FLIGHT RISK WORKSPACE</span><span>01 <span class="section-slash">/</span> ASSESSMENT</span></div><div class="workspace"><section class="desk-card form-card" aria-labelledby="flight-details"><div class="card-heading"><div class="card-title-wrap"><span class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plane" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg></span><div><h2 id="flight-details">Flight details</h2><p>Enter the scheduled flight information.</p></div></div><span class="step-label">01</span></div><form><div class="form-fields"><div class="field"><label for="airline">Airline <span>IATA CODE</span></label><input id="airline" required="" pattern="[A-Za-z0-9]{2}" maxlength="2" autocomplete="off" aria-describedby="airline-hint" name="airline" value="DL" style=""><small id="airline-hint">Two-character airline code</small></div><div class="field-row route-fields"><div class="field"><label for="origin">Origin <span>IATA</span></label><input id="origin" pattern="[A-Za-z]{3}" maxlength="3" required="" autocomplete="off" name="origin" value="ATL" style=""></div><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right route-arrow" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg><div class="field"><label for="destination">Destination <span>IATA</span></label><input id="destination" pattern="[A-Za-z]{3}" maxlength="3" required="" autocomplete="off" name="destination" value="SLC" style=""></div></div><div class="field"><label for="day">Day of week <span>1–7</span></label><div class="select-wrap"><select id="day" name="day"><option value="1">1 — Monday</option><option value="2">2 — Tuesday</option><option value="3">3 — Wednesday</option><option value="4" selected="">4 — Thursday</option><option value="5">5 — Friday</option><option value="6">6 — Saturday</option><option value="7">7 — Sunday</option></select><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></div></div><div class="field-row"><div class="field"><label for="departure">Scheduled departure</label><div class="input-unit"><input id="departure" required="" inputmode="numeric" pattern="([01][0-9]|2[0-3])[0-5][0-9]" maxlength="4" title="Enter a valid four-digit time, 0000–2359" name="departure" value="0800" style=""><span>HHMM</span></div></div><div class="field"><label for="arrival">Scheduled arrival</label><div class="input-unit"><input id="arrival" required="" inputmode="numeric" pattern="([01][0-9]|2[0-3])[0-5][0-9]" maxlength="4" title="Enter a valid four-digit time, 0000–2359" name="arrival" value="1030" style=""><span>HHMM</span></div></div></div><div class="field"><label for="distance">Distance</label><div class="input-unit"><input id="distance" type="number" min="1" step="1" required="" name="distance" value="1590" style=""><span>miles</span></div></div></div><div class="form-actions"><button class="score-button" type="submit">Score this flight<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button><button class="reset-button" type="reset" aria-label="Reset flight details"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg></button></div><p class="form-note"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg> Based on the flight details you provide.</p></form></section><section class="desk-card result-card" aria-labelledby="risk-score"><div class="card-heading"><div class="card-title-wrap"><span class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-radio" aria-hidden="true"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"></path><path d="M19.075 4.933a10 10 0 0 1 0 14.134"></path><path d="M4.925 19.067a10 10 0 0 1 0-14.134"></path><path d="M7.753 16.239a6 6 0 0 1 0-8.478"></path><circle cx="12" cy="12" r="2"></circle></svg></span><div><h2 id="risk-score">Delay risk score</h2><p>Your flight’s predicted delay probability.</p></div></div><span class="step-label">02</span></div><div class="result-content" aria-live="polite" aria-busy="false"><div class="result-kicker">DELAY PROBABILITY</div><div class="probability empty-score"><span>—</span><span class="percent-sign">%</span></div><div class="score-scale"><div class="score-track" role="progressbar" aria-label="Delay probability" aria-valuemin="0" aria-valuemax="100"><div class="score-fill" style="width:0%"></div></div><div class="scale-labels"><span>0%</span><span>100%</span></div></div><div class="result-message"><p class="awaiting"><span class="small-ring"></span> Awaiting flight assessment</p></div><div class="empty-explanation"><p>A single score.<br>A more informed departure.</p><span>Complete the flight details and select<br><strong>Score this flight</strong> to get started.</span></div></div><div class="result-footer"><span>PROBABILITY, NOT A GUARANTEE</span><button type="button" aria-label="About this score" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-question-mark" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></button></div></section></div><footer class="page-footer"><span>Flight delay risk <span class="footer-slash">/</span> FOCUSED FLIGHT INTELLIGENCE</span><span>Built for a clearer departure.<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></footer></main></div><script>const form = document.querySelector('form');
+const scoreButton = document.querySelector('.score-button');
+const resetButton = document.querySelector('.reset-button');
+const scoreNumber = document.querySelector('.probability > span');
+const scoreFill = document.querySelector('.score-fill');
+const track = document.querySelector('.score-track');
+const resultContent = document.querySelector('.result-content');
+const message = document.querySelector('.result-message');
+const explanation = document.querySelector('.empty-explanation');
+const initialExplanation = explanation.innerHTML;
+const buttonMarkup = scoreButton.innerHTML;
+const helpButton = document.querySelector('.result-footer button');
+let busy = false;
+
+function clearScore() {
+  scoreNumber.textContent = '—';
+  document.querySelector('.probability').classList.add('empty-score');
+  scoreFill.style.width = '0%';
+  track.removeAttribute('aria-valuenow');
+  explanation.className = 'empty-explanation';
+  explanation.innerHTML = initialExplanation;
+  message.innerHTML = '<p class="awaiting"><span class="small-ring"></span> Awaiting flight assessment</p>';
+}
+function messageText(text, className) {
+  const p = document.createElement('p');
+  p.className = className;
+  p.textContent = text;
+  message.replaceChildren(p);
+  return p;
+}
+function code(data, key) { return String(data.get(key) || '').trim().toUpperCase(); }
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (busy) return;
+  const data = new FormData(form);
+  const payload = {
+    AIRLINE: code(data, 'airline'), ORIGIN_AIRPORT: code(data, 'origin'), DESTINATION_AIRPORT: code(data, 'destination'),
+    DAY_OF_WEEK: Number(data.get('day')), SCHEDULED_DEPARTURE: Number(data.get('departure')),
+    SCHEDULED_ARRIVAL: Number(data.get('arrival')), DISTANCE: Number(data.get('distance')),
+  };
+  busy = true;
+  scoreButton.disabled = true;
+  resetButton.disabled = true;
+  scoreButton.textContent = 'Scoring flight…';
+  resultContent.setAttribute('aria-busy', 'true');
+  clearScore();
+  messageText('Assessing your flight…', 'awaiting');
+  try {
+    const response = await fetch('/predict', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload), signal: AbortSignal.timeout(20000),
     });
-  </script>
-</body>
-</html>
+    if (!response.ok) throw new Error('The scoring service is unavailable. Please try again.');
+    const result = await response.json();
+    if (typeof result?.delay_probability !== 'number' || !Number.isFinite(result.delay_probability) ||
+      result.delay_probability < 0 || result.delay_probability > 1 || (result.delayed !== 0 && result.delayed !== 1)) {
+      throw new Error('The scoring service returned an invalid response. Please try again.');
+    }
+    scoreNumber.textContent = (result.delay_probability * 100).toFixed(1);
+    document.querySelector('.probability').classList.remove('empty-score');
+    scoreFill.style.width = `${result.delay_probability * 100}%`;
+    track.setAttribute('aria-valuenow', String(result.delay_probability * 100));
+    message.replaceChildren();
+    if (result.delayed === 1) messageText('High delay risk', 'high-risk');
+    explanation.className = 'scored-flight';
+    explanation.replaceChildren();
+    for (const [text, className] of [[payload.AIRLINE, 'scored-airline'], [payload.ORIGIN_AIRPORT, ''], ['→', ''], [payload.DESTINATION_AIRPORT, ''], ['✓', 'scored-check']]) {
+      const span = document.createElement('span');
+      span.textContent = text;
+      span.className = className;
+      explanation.append(span);
+    }
+  } catch (error) {
+    const text = error instanceof Error && error.message.startsWith('The scoring') ? error.message : 'Could not reach the scoring service. Please try again.';
+    messageText(text, 'error-message').setAttribute('role', 'alert');
+  } finally {
+    busy = false;
+    scoreButton.disabled = false;
+    resetButton.disabled = false;
+    scoreButton.innerHTML = buttonMarkup;
+    resultContent.setAttribute('aria-busy', 'false');
+  }
+});
+form.addEventListener('reset', clearScore);
+helpButton.addEventListener('click', () => {
+  const current = document.querySelector('.score-help');
+  helpButton.setAttribute('aria-expanded', String(!current));
+  if (current) current.remove();
+  else {
+    const p = document.createElement('p');
+    p.className = 'score-help';
+    p.textContent = 'The score is a predicted probability, not a guarantee. The scoring service determines whether to flag high delay risk.';
+    document.querySelector('.result-card').append(p);
+  }
+});
+(async () => {
+  const status = document.querySelector('.service-status');
+  let ok = false;
+  try {
+    const response = await fetch('/health', { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(8000) });
+    const body = response.ok ? await response.json() : null;
+    ok = body?.status === 'ok';
+  } catch { /* The page remains usable if health cannot be reached. */ }
+  status.replaceChildren();
+  const dot = document.createElement('span');
+  dot.className = `status-dot ${ok ? 'connected' : ''}`;
+  const divider = document.createElement('span');
+  divider.className = 'status-separator';
+  divider.textContent = '/';
+  const endpoint = document.createElement('span');
+  endpoint.textContent = 'GET /health';
+  status.append(dot, document.createTextNode(ok ? 'Scoring service operational' : 'Scoring service not connected'), divider, endpoint);
+})();
+</script></body></html>
